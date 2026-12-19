@@ -1,1 +1,4942 @@
-FULL_CONTENT_HERE
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>Lad’s Coastal | Business Hub</title>
+    <meta name="robots" content="noindex,nofollow" />
+    <style>
+      * {
+        box-sizing: border-box;
+      }
+      body {
+        margin: 0;
+        color: #17273a;
+        background: #f4f6f8;
+        font:
+          16px/1.45 -apple-system,
+          BlinkMacSystemFont,
+          "Segoe UI",
+          sans-serif;
+        --teal: #086d63;
+        --border: #e0e5eb;
+        --quiet: #607082;
+        --nav: #101f30;
+      }
+      button,
+      a,
+      input,
+      select,
+      textarea {
+        font: inherit;
+        color: inherit;
+      }
+      button,
+      a {
+        cursor: pointer;
+        text-decoration: none;
+      }
+      button {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        gap: 9px;
+        border: 0;
+        background: transparent;
+        padding: 0;
+        font-weight: 550;
+        text-align: left;
+        transition:
+          background 0.17s,
+          color 0.17s;
+      }
+      button:focus-visible,
+      a:focus-visible {
+        outline: 3px solid #37b9ad;
+        outline-offset: 3px;
+      }
+      button:disabled {
+        opacity: 0.45;
+        cursor: default;
+      }
+      svg {
+        width: 20px;
+        height: 20px;
+        flex: none;
+        vertical-align: middle;
+      }
+      h1,
+      h2,
+      h3,
+      p {
+        margin: 0;
+      }
+      h1 {
+        font-size: clamp(29px, 2.4vw, 39px);
+        font-weight: 720;
+        letter-spacing: -1.2px;
+        line-height: 1.19;
+      }
+      h2 {
+        font-size: 19px;
+        letter-spacing: -0.45px;
+      }
+      h3 {
+        font-size: 16px;
+      }
+      small,
+      .small {
+        font-size: 14px;
+        color: var(--quiet);
+        font-weight: 450;
+      }
+      strong,
+      b {
+        font-weight: 640;
+      }
+      .tiny {
+        font-size: 13px;
+        color: var(--quiet);
+      }
+      .horizontal,
+      .split,
+      .inline {
+        display: flex;
+        align-items: center;
+        gap: 12px;
+      }
+      .split {
+        justify-content: space-between;
+      }
+      .wrap {
+        flex-wrap: wrap;
+      }
+      .stack {
+        display: grid;
+        gap: 15px;
+      }
+      .thin {
+        font-weight: 450;
+      }
+      .fill {
+        flex: 1;
+        min-width: 0;
+      }
+      .truncate {
+        white-space: nowrap;
+        text-overflow: ellipsis;
+        overflow: hidden;
+      }
+      .muted {
+        color: var(--quiet);
+      }
+      .teal {
+        color: var(--teal);
+      }
+      .red {
+        color: #b94433 !important;
+      }
+      .side {
+        position: fixed;
+        inset: 0 auto 0 0;
+        width: 235px;
+        padding: 23px 16px 20px;
+        display: flex;
+        flex-direction: column;
+        background: var(--nav);
+        z-index: 15;
+        color: #d1dbe5;
+        overflow: auto;
+      }
+      .logo {
+        height: 53px;
+        width: 54px;
+        background: none;
+        mix-blend-mode: screen;
+        border-radius: 12px;
+      }
+      .brand {
+        gap: 9px;
+        margin: 0 4px 31px;
+        color: #fff;
+      }
+      .brand b {
+        font-size: 23px;
+        letter-spacing: -0.65px;
+        line-height: 1.08;
+      }
+      .brand span {
+        color: #e9c681;
+        letter-spacing: 1.35px;
+        font-size: 12px;
+        text-transform: uppercase;
+        font-weight: 600;
+        display: block;
+        margin-top: 2px;
+      }
+      .lab {
+        font-size: 12px;
+        font-weight: 650;
+        letter-spacing: 1.55px;
+        text-transform: uppercase;
+        color: #849bb2;
+        margin: 10px 15px;
+      }
+      .side button {
+        min-height: 47px;
+        width: 100%;
+        justify-content: flex-start;
+        border-radius: 10px;
+        padding: 0 14px;
+        gap: 13px;
+        font-size: 15px;
+        font-weight: 500;
+        margin-bottom: 4px;
+      }
+      .side button:hover {
+        background: #ffffff0e;
+      }
+      .side button.on {
+        background: #1d444b;
+        color: #99f0dd;
+        font-weight: 630;
+      }
+      .side button .badge {
+        margin-left: auto;
+        padding: 1px 8px;
+        border-radius: 7px;
+        background: #fbd198;
+        color: #43341b;
+        font-size: 13px;
+        font-weight: 700;
+      }
+      .side .space {
+        flex: 1;
+        min-height: 38px;
+      }
+      .profile {
+        border-top: 1px solid #ffffff21;
+        padding: 20px 7px 0;
+        color: #f1f5fa;
+      }
+      .profile small {
+        color: #a5b8cb;
+      }
+      .profile .ava {
+        background: #364555;
+        color: #ffda9b;
+      }
+      main {
+        margin-left: 235px;
+      }
+      .top {
+        background: white;
+        border-bottom: 1px solid var(--border);
+        padding: 0 3.6%;
+        height: 81px;
+      }
+      .search {
+        display: flex;
+        align-items: center;
+        gap: 11px;
+        color: #627487;
+        font-weight: 430;
+        font-size: 15px;
+        justify-content: flex-start;
+        flex: 1;
+      }
+      .search kbd {
+        border: 1px solid #d5dee5;
+        border-radius: 5px;
+        padding: 1px 6px;
+        font: 13px system-ui;
+        margin-left: 4px;
+      }
+      .btn,
+      .ghost,
+      .icon,
+      .link {
+        border-radius: 9px;
+        font-size: 14px;
+        min-height: 42px;
+        padding: 0 15px;
+        display: inline-flex;
+        gap: 8px;
+        align-items: center;
+        justify-content: center;
+        font-weight: 590;
+      }
+      .btn {
+        background: var(--teal);
+        color: white;
+      }
+      .btn:hover {
+        background: #05554f;
+      }
+      .ghost {
+        border: 1px solid #dce2e7;
+        background: white;
+      }
+      .ghost:hover,
+      .icon:hover {
+        background: #edf3f5;
+      }
+      .icon {
+        width: 42px;
+        padding: 0;
+      }
+      .link {
+        color: var(--teal);
+        padding: 0 3px;
+        min-height: 36px;
+      }
+      .link:hover {
+        text-decoration: underline;
+      }
+      .top .btn {
+        height: 44px;
+        padding: 0 18px;
+      }
+      .mode {
+        border: 1px solid #eadfc6;
+        background: #fffaf0;
+        color: #77561d;
+        font-size: 14px;
+        padding: 9px 12px;
+        border-radius: 9px;
+      }
+      .mode.live {
+        background: #f2faf8;
+        color: #0c695f;
+        border-color: #d8eae6;
+      }
+      .mode svg {
+        width: 17px;
+      }
+      #page {
+        max-width: 1640px;
+        margin: auto;
+        padding: 32px 3.6% 60px;
+      }
+      .intro {
+        margin-bottom: 26px;
+      }
+      .intro p {
+        margin-top: 7px;
+        color: var(--quiet);
+        font-size: 15px;
+      }
+      .date {
+        font-size: 14px;
+        color: #526174;
+        gap: 9px;
+      }
+      .date svg {
+        width: 18px;
+      }
+      .grid {
+        display: grid;
+        gap: 20px;
+      }
+      .stats {
+        grid-template-columns: repeat(4, minmax(0, 1fr));
+        margin-bottom: 23px;
+        gap: 16px;
+      }
+      .card {
+        background: white;
+        border: 1px solid var(--border);
+        border-radius: 15px;
+        box-shadow: 0 2px 4px #10243604;
+        min-width: 0;
+        overflow: hidden;
+      }
+      .stat {
+        padding: 20px;
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        gap: 7px;
+        min-height: 118px;
+      }
+      .stat:hover {
+        border-color: #90bcb7;
+        box-shadow: 0 3px 10px #1024360b;
+      }
+      .stat small {
+        display: block;
+        font-size: 14px;
+        font-weight: 550;
+        line-height: 1.2;
+      }
+      .stat strong {
+        display: block;
+        margin-top: 8px;
+        font-size: 33px;
+        line-height: 1.1;
+        font-weight: 680;
+        letter-spacing: -1px;
+      }
+      .stat .badgeicon {
+        width: 47px;
+        height: 47px;
+        display: grid;
+        place-items: center;
+        border-radius: 14px;
+      }
+      .badgeicon svg {
+        width: 24px;
+        height: 24px;
+      }
+      .blue {
+        color: #305ea3;
+        background: #e8f1ff;
+      }
+      .coral {
+        background: #fff0e9;
+        color: #b04428;
+      }
+      .green {
+        background: #def5ee;
+        color: #096659;
+      }
+      .purple {
+        background: #f2ecfc;
+        color: #7352a4;
+      }
+      .gray {
+        background: #eef1f4;
+        color: #54667a;
+      }
+      .yellow {
+        background: #fff3d9;
+        color: #906114;
+      }
+      .columns {
+        grid-template-columns: minmax(0, 1.44fr) minmax(334px, 1fr);
+        margin-bottom: 22px;
+      }
+      .cap {
+        padding: 16px 22px;
+        min-height: 68px;
+        border-bottom: 1px solid #e8ecf0;
+      }
+      .cap h2 {
+        display: flex;
+        align-items: center;
+        gap: 10px;
+      }
+      .counter {
+        font-size: 13px;
+        font-weight: 650;
+        display: inline-block;
+        padding: 2px 8px;
+        border-radius: 7px;
+        letter-spacing: 0;
+      }
+      .row {
+        width: 100%;
+        padding: 17px 22px;
+        gap: 13px;
+        display: flex;
+        align-items: center;
+        justify-content: flex-start;
+        min-width: 0;
+        min-height: 82px;
+        border-bottom: 1px solid #edf0f3;
+      }
+      .row:last-child,
+      tr:last-child td {
+        border: none;
+      }
+      .row:hover,
+      tbody tr:hover {
+        background: #f7fafb;
+      }
+      .ava {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        border-radius: 50%;
+        width: 42px;
+        height: 42px;
+        flex: none;
+        font-weight: 640;
+        font-size: 14px;
+        position: relative;
+      }
+      .ava i {
+        position: absolute;
+        bottom: -3px;
+        right: -4px;
+        border: 2px solid white;
+        padding: 3px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        border-radius: 50%;
+        background: #314961;
+        color: white;
+      }
+      .ava i svg {
+        width: 12px;
+        height: 12px;
+      }
+      .row .fill {
+        display: grid;
+        gap: 4px;
+      }
+      .row .fill strong {
+        font-size: 15.5px;
+        overflow: hidden;
+        text-overflow: ellipsis;
+        white-space: nowrap;
+      }
+      .status {
+        font-size: 13px;
+        padding: 5px 10px;
+        display: inline-flex;
+        align-items: center;
+        gap: 6px;
+        width: max-content;
+        border-radius: 7px;
+        font-weight: 580;
+        white-space: nowrap;
+      }
+      .row .time {
+        font-size: 13px;
+        color: var(--quiet);
+        font-weight: 480;
+        white-space: nowrap;
+      }
+      .end {
+        text-align: right;
+        display: grid;
+        justify-items: end;
+        gap: 5px;
+      }
+      .row .texticon {
+        color: var(--quiet);
+        width: 16px;
+      }
+      .slot {
+        font-weight: 570;
+        font-size: 14px;
+        width: 72px;
+        flex: none;
+        color: #233950;
+        white-space: nowrap;
+      }
+      .stripe {
+        width: 4px;
+        height: 42px;
+        border-radius: 8px;
+        background: #40ab9c;
+      }
+      .row .stripe.blue {
+        background: #87a6e3;
+      }
+      .row .stripe.purple {
+        background: #aa93d6;
+      }
+      .row .stripe.yellow {
+        background: #e9b856;
+      }
+      table {
+        width: 100%;
+        border-collapse: collapse;
+        font-size: 14px;
+        text-align: left;
+      }
+      th {
+        font-size: 13px;
+        color: #637384;
+        font-weight: 540;
+        padding: 13px 14px;
+        background: #f9fafc;
+      }
+      td {
+        padding: 16px 14px;
+        border-bottom: 1px solid #eaeff2;
+        max-width: 320px;
+        overflow-wrap: anywhere;
+      }
+      td:first-child,
+      th:first-child {
+        padding-left: 22px;
+      }
+      td:last-child,
+      th:last-child {
+        padding-right: 22px;
+      }
+      tbody tr[data-a] {
+        cursor: pointer;
+      }
+      td .ava {
+        width: 34px;
+        height: 34px;
+        font-size: 12px;
+      }
+      .money {
+        text-align: right;
+        font-variant-numeric: tabular-nums;
+      }
+      .action {
+        display: flex;
+        align-items: center;
+        gap: 10px;
+        flex-wrap: wrap;
+      }
+      .tabs {
+        display: flex;
+        gap: 6px;
+        align-items: center;
+        overflow: auto;
+        padding: 4px 0 15px;
+      }
+      .tabs button {
+        flex: none;
+        font-size: 14px;
+        border-radius: 9px;
+        padding: 10px 15px;
+        color: #4d6072;
+      }
+      .tabs .sel {
+        color: white;
+        background: #193048;
+      }
+      .tabs button:not(.sel):hover {
+        background: #e6ebef;
+      }
+      .tabs em {
+        font-size: 13px;
+        font-style: normal;
+        opacity: 0.75;
+      }
+      .empty {
+        display: grid;
+        gap: 9px;
+        padding: 31px 22px;
+        justify-items: center;
+        text-align: center;
+        color: var(--quiet);
+        font-size: 15px;
+      }
+      .empty svg {
+        color: #62958e;
+        width: 28px;
+        height: 28px;
+      }
+      .empty b {
+        color: #32475b;
+      }
+      .blank {
+        min-height: 220px;
+        align-content: center;
+      }
+      .panel {
+        padding: 22px;
+      }
+      .panel h2 {
+        margin-bottom: 10px;
+      }
+      label {
+        display: grid;
+        gap: 7px;
+        font-size: 14px;
+        font-weight: 580;
+        align-content: start;
+        min-width: 0;
+      }
+      input,
+      select,
+      textarea {
+        font-size: 16px;
+        font-weight: 400;
+        width: 100%;
+        max-width: 100%;
+        min-width: 0;
+        padding: 11px 13px;
+        border: 1px solid #cfd8e0;
+        border-radius: 9px;
+        outline-color: #147e73;
+        background: white;
+      }
+      textarea {
+        resize: vertical;
+        min-height: 92px;
+      }
+      select {
+        appearance: none;
+        padding-right: 33px;
+        background: white var(--down) no-repeat right 10px center;
+        background-size: 17px;
+      }
+      dialog {
+        border: 0;
+        padding: 0;
+        border-radius: 21px;
+        width: min(610px, 94vw);
+        max-height: 92dvh;
+        color: inherit;
+        box-shadow: 0 18px 90px #081b2c42;
+      }
+      dialog::backdrop {
+        background: #0d213269;
+        backdrop-filter: blur(3px);
+      }
+      dialog .cap {
+        position: sticky;
+        top: 0;
+        background: white;
+        z-index: 2;
+        padding: 14px 23px;
+      }
+      dialog .body {
+        padding: 22px 25px 26px;
+        overflow-wrap: anywhere;
+      }
+      .duo {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 14px;
+      }
+      .box {
+        background: #f4f7f9;
+        border-radius: 12px;
+        padding: 16px;
+      }
+      .gap {
+        margin-top: 20px;
+      }
+      .history {
+        border-left: 2px solid #dce5e9;
+        margin-left: 5px;
+        padding-left: 17px;
+      }
+      .event {
+        position: relative;
+        margin: 0 0 15px;
+      }
+      .event:before {
+        content: "";
+        position: absolute;
+        left: -23px;
+        top: 7px;
+        width: 9px;
+        height: 9px;
+        border-radius: 50%;
+        background: #58978e;
+        box-shadow: 0 0 0 3px white;
+      }
+      .event p {
+        white-space: pre-line;
+        font-size: 15px;
+        margin: 3px 0;
+      }
+      .listbox {
+        border: 1px solid #dfe6eb;
+        border-radius: 12px;
+        overflow: hidden;
+      }
+      .listbox .row {
+        min-height: 59px;
+        padding: 13px 15px;
+      }
+      .opts .row {
+        padding: 17px 15px;
+      }
+      .opts svg {
+        color: var(--teal);
+      }
+      .countline {
+        display: flex;
+        gap: 22px;
+        flex-wrap: wrap;
+      }
+      .countline b {
+        font-size: 23px;
+        display: block;
+      }
+      .warn {
+        font-size: 14px;
+        color: #855119;
+        background: #fffaeb;
+        padding: 13px;
+        border-radius: 9px;
+      }
+      .note {
+        background: #e7f6f2;
+        color: #17685e;
+        padding: 13px;
+        border-radius: 9px;
+        font-size: 14px;
+      }
+      .hide,
+      .mobile,
+      [hidden] {
+        display: none !important;
+      }
+      #toast {
+        position: fixed;
+        bottom: 26px;
+        left: 50%;
+        transform: translateX(-50%);
+        border-radius: 12px;
+        background: #152e3f;
+        color: white;
+        z-index: 30;
+        padding: 13px 19px;
+        box-shadow: 0 10px 28px #0001;
+        width: max-content;
+        max-width: 90vw;
+      }
+      #toast:empty {
+        display: none;
+      }
+      .daygroup {
+        margin-bottom: 17px;
+      }
+      .daygroup .cap {
+        min-height: 53px;
+        padding: 11px 21px;
+        font-size: 16px;
+        background: #fbfcfd;
+      }
+      .daygroup .row {
+        min-height: 72px;
+      }
+      .navcover {
+        display: none;
+      }
+      .grow {
+        flex: 1;
+      }
+      .sub {
+        margin-top: 4px;
+        display: block;
+      }
+      .sectionlabel {
+        color: #506476;
+        letter-spacing: 1.2px;
+        font-size: 12px;
+        text-transform: uppercase;
+        font-weight: 650;
+      }
+      .est {
+        min-width: 80px;
+      }
+      .detailname {
+        font-size: 24px;
+        letter-spacing: -0.65px;
+      }
+      .row span {
+        max-width: 100%;
+      }
+      body:has(dialog[open]) {
+        overflow: hidden;
+      }
+      @media (max-width: 1180px) {
+        .side {
+          width: 202px;
+          padding: 21px 11px;
+        }
+        main {
+          margin-left: 202px;
+        }
+        .stat {
+          padding: 16px;
+        }
+        .stat .badgeicon {
+          width: 39px;
+          height: 39px;
+          flex: none;
+        }
+        .stat .badgeicon svg {
+          width: 21px;
+        }
+        .grid {
+          gap: 14px;
+        }
+        .row {
+          gap: 10px;
+          padding: 15px 16px;
+        }
+        .cap {
+          padding: 13px 16px;
+        }
+        .columns {
+          grid-template-columns: minmax(0, 1.2fr) minmax(315px, 1fr);
+        }
+        .row .texticon {
+          display: none;
+        }
+        .stats {
+          gap: 10px;
+        }
+        .optional {
+          display: none;
+        }
+        .schedule .slot {
+          width: 68px;
+        }
+        .search kbd {
+          display: none;
+        }
+      }
+      @media (max-width: 1000px) {
+        .side {
+          transform: translateX(-104%);
+          width: 245px;
+          transition: transform 0.2s;
+        }
+        .mobile {
+          display: inline-flex !important;
+        }
+        .navopen .side {
+          transform: none;
+        }
+        .navopen .navcover {
+          display: block;
+          position: fixed;
+          inset: 0;
+          background: #10253570;
+          z-index: 12;
+        }
+        main {
+          margin: 0;
+        }
+        .top {
+          height: 70px;
+        }
+        .top,
+        #page {
+          padding-left: 23px;
+          padding-right: 23px;
+        }
+        .intro {
+          margin-bottom: 20px;
+        }
+        #page {
+          padding-top: 24px;
+        }
+        .stat {
+          min-height: 103px;
+        }
+      }
+      @media (max-width: 760px) {
+        .date,
+        .search span,
+        .wide,
+        .row .optional,
+        .hide-sm {
+          display: none;
+        }
+        .columns {
+          grid-template-columns: 1fr;
+        }
+        .stats {
+          grid-template-columns: 1fr 1fr;
+          gap: 10px;
+          margin-bottom: 15px;
+        }
+        .stat {
+          min-height: 93px;
+          padding: 15px;
+        }
+        .stat strong {
+          font-size: 28px;
+          margin-top: 5px;
+        }
+        .stat small {
+          font-size: 14px;
+        }
+        .stat .badgeicon {
+          width: 33px;
+          height: 34px;
+          border-radius: 10px;
+        }
+        .stat .badgeicon svg {
+          width: 19px;
+        }
+        #page {
+          padding: 20px 14px 45px;
+        }
+        .top {
+          padding: 0 11px;
+          gap: 5px;
+        }
+        .top .btn {
+          padding: 0 12px;
+        }
+        .mode {
+          font-size: 13px;
+          gap: 5px;
+        }
+        .intro p {
+          font-size: 14px;
+        }
+        .intro {
+          align-items: flex-start;
+        }
+        .search {
+          flex: 0 0 42px;
+          justify-content: center;
+          min-height: 44px;
+        }
+        .top .icon {
+          margin-right: auto;
+        }
+        .btn,
+        .ghost,
+        .icon,
+        .link,
+        .tabs button,
+        .mode {
+          min-height: 44px;
+        }
+        .cap {
+          min-height: 59px;
+          padding: 9px 15px;
+        }
+        .row {
+          padding: 15px;
+          gap: 12px;
+        }
+        .ava {
+          height: 36px;
+          width: 36px;
+        }
+        .row .fill strong {
+          font-size: 15px;
+        }
+        .columns {
+          margin-bottom: 15px;
+        }
+        .tabs button {
+          padding: 9px 12px;
+        }
+        .tablecard table,
+        .tablecard tbody {
+          display: block;
+        }
+        .tablecard thead {
+          display: none;
+        }
+        .tablecard tr {
+          display: grid;
+          grid-template-columns: minmax(0, 1fr) auto;
+          align-items: center;
+          padding: 15px 14px;
+          gap: 6px 12px;
+          border-bottom: 1px solid var(--border);
+        }
+        .tablecard tr:last-child {
+          border: 0;
+        }
+        .tablecard td,
+        .tablecard td:first-child,
+        .tablecard td:last-child {
+          padding: 0;
+          max-width: none;
+          border: none;
+        }
+        .tablecard td:nth-child(even) {
+          text-align: right;
+        }
+        .tablecard td .ava {
+          display: none;
+        }
+        .tablecard td:nth-child(n + 3) {
+          color: var(--quiet);
+        }
+        .tablecard td:nth-child(2) {
+          max-width: 135px;
+        }
+        .status {
+          font-size: 12px;
+        }
+        .tablecard td .horizontal {
+          gap: 4px;
+        }
+        .reporttable {
+          overflow: auto;
+        }
+        .reporttable th,
+        .reporttable td {
+          padding: 11px 9px;
+        }
+        .reporttable td:first-child {
+          min-width: 110px;
+        }
+        dialog .body {
+          padding: 17px;
+        }
+        dialog .cap {
+          padding: 9px 15px;
+        }
+        .duo {
+          grid-template-columns: 1fr;
+        }
+        .mobilehide {
+          display: none;
+        }
+        .box {
+          padding: 13px;
+        }
+        .countline {
+          gap: 13px;
+        }
+        .countline b {
+          font-size: 20px;
+        }
+        .tabs {
+          scrollbar-width: none;
+        }
+        dialog {
+          max-height: 94dvh;
+        }
+        .panel {
+          padding: 17px;
+        }
+        .tight {
+          flex: none;
+          white-space: nowrap;
+          font-size: 13px;
+          padding: 0 10px;
+        }
+        .row .time {
+          font-size: 12px;
+        }
+        .detailname {
+          font-size: 21px;
+        }
+        .end .status {
+          max-width: 110px;
+        }
+        .hide-phone {
+          display: none;
+        }
+      }
+      @media (max-width: 390px) {
+        .stat {
+          padding: 12px;
+        }
+        .stat .badgeicon {
+          width: 30px;
+          height: 30px;
+        }
+        .stat small {
+          font-size: 13px;
+        }
+        .row {
+          gap: 9px;
+          padding: 13px;
+        }
+        .row .time {
+          font-size: 12px;
+        }
+      }
+      @media (prefers-reduced-motion: reduce) {
+        * {
+          transition: none !important;
+        }
+      }
+      @font-face {
+        font-family: Barlow;
+        src: url(/assets/fonts/Barlow-400.woff2);
+      }
+      @font-face {
+        font-family: Barlow;
+        src: url(/assets/fonts/Barlow-600.woff2);
+        font-weight: 500 650;
+      }
+      @font-face {
+        font-family: Barlow;
+        src: url(/assets/fonts/Barlow-700.woff2);
+        font-weight: 700 900;
+      }
+      @font-face {
+        font-family: Shoulders;
+        src: url(/assets/fonts/BigShouldersDisplay-700.woff2);
+        font-weight: 100 900;
+      }
+      body {
+        --nav: #06233a;
+        --teal: #006883;
+        --border: #d6e3eb;
+        color: #092942;
+        background: #f1f6f9;
+        font-family: Barlow, Arial, sans-serif;
+      }
+      .side {
+        background: linear-gradient(160deg, #092f49, #041a2d);
+        padding-top: 26px;
+      }
+      .side button {
+        min-height: 43px;
+      }
+      .brand {
+        margin-bottom: 21px;
+      }
+      .brand b {
+        font:
+          700 25px/1 Shoulders,
+          Impact,
+          sans-serif;
+        letter-spacing: 0;
+        text-transform: uppercase;
+      }
+      .brand span {
+        color: #ffc92e;
+        letter-spacing: 1.6px;
+        font-size: 11px;
+      }
+      .logo {
+        background: none;
+        mix-blend-mode: normal;
+        display: grid;
+        place-content: center;
+      }
+      .logo svg {
+        width: 50px;
+        height: 43px;
+      }
+      .side button.on,
+      .side button.on:hover {
+        background: #ffc92e;
+        color: #06233a;
+        font-weight: 700;
+      }
+      .side button .badge {
+        color: #06233a;
+        background: #ffdc70;
+      }
+      .profile .ava {
+        background: #0a5069;
+        color: #c8f6ff;
+      }
+      .lab {
+        color: #98b7c8;
+      }
+      .profile {
+        padding-top: 12px;
+      }
+      .side .space {
+        min-height: 9px;
+      }
+      h1 {
+        font:
+          700 clamp(31px, 3.3vw, 50px)/1.04 Shoulders,
+          Impact,
+          sans-serif;
+        text-transform: uppercase;
+        letter-spacing: 0.3px;
+      }
+      h1 em {
+        font-style: normal;
+        color: #08718b;
+      }
+      .intro p {
+        font-size: 16px;
+        margin-top: 6px;
+      }
+      .btn,
+      .btn:hover {
+        background: #ffca2e;
+        color: #06233a;
+        font-weight: 700;
+        border-radius: 8px;
+      }
+      .btn:hover {
+        background: #ffda70;
+      }
+      .mode {
+        background: #fff7dc;
+        border-color: #f4d478;
+        color: #785310;
+      }
+      .mode.live {
+        color: #006275;
+        background: #e0f6fb;
+      }
+      .top {
+        height: 71px;
+      }
+      .card,
+      .stat {
+        border-radius: 12px;
+      }
+      .stat {
+        min-height: 102px;
+      }
+      .stat strong,
+      .ledger strong {
+        font-family: Shoulders, Arial, sans-serif;
+        letter-spacing: 0.3px;
+        font-size: 34px;
+      }
+      .stat small {
+        font-weight: 600;
+        font-size: 15px;
+      }
+      .tabs .sel {
+        color: #06374f;
+        background: #ceeff6;
+      }
+      .blue {
+        background: #ddf3fb;
+        color: #03637c;
+      }
+      .purple {
+        color: #335790;
+        background: #e4edfd;
+      }
+      .ledger {
+        display: grid;
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+        background: linear-gradient(112deg, #05263e, #054760);
+        color: white;
+        padding: 20px 0;
+        border-radius: 13px;
+        margin-bottom: 20px;
+      }
+      .ledger button {
+        padding: 0 8%;
+        display: grid;
+        justify-content: start;
+        gap: 2px;
+      }
+      .ledger button + button {
+        border-left: 1px solid #ffffff30;
+      }
+      .ledger small {
+        color: #bfe6f2;
+        font-weight: 600;
+      }
+      .ledger button:hover strong {
+        color: #ffc92e;
+      }
+      .ledger strong {
+        font-size: clamp(22px, 2.25vw, 34px);
+      }
+      .ledger button:last-child strong {
+        color: #ffda6c;
+      }
+      .graph {
+        display: grid;
+        grid-template-columns: repeat(6, 1fr);
+        gap: 8px;
+        align-items: end;
+        text-align: center;
+        border-bottom: 2px solid #d4e2e7;
+        padding: 15px 0;
+      }
+      .bar {
+        display: flex;
+        flex-direction: column-reverse;
+        margin: 5px auto;
+        width: 65%;
+        border-radius: 4px;
+        overflow: hidden;
+      }
+      .bar span {
+        background: #067d98;
+        color: white;
+        font-size: 13px;
+        font-weight: bold;
+      }
+      .bar span + span {
+        background: #ffca2e;
+        color: #06233a;
+      }
+      .sourceLink {
+        color: #02647c;
+        text-decoration: underline;
+        text-underline-offset: 3px;
+        font-weight: 600;
+      }
+      .permitgrid {
+        display: grid;
+        grid-template-columns: repeat(auto-fill, minmax(185px, 1fr));
+        gap: 9px;
+      }
+      .permitgrid a {
+        padding: 10px;
+        border-radius: 7px;
+        background: #eff6fa;
+      }
+      .permitgrid a:hover {
+        background: #dbf2f7;
+      }
+      .permitgrid small {
+        display: block;
+      }
+      .paper {
+        line-height: 1.55;
+        white-space: pre-line;
+        overflow-wrap: anywhere;
+      }
+      .paper h2 {
+        font-size: 24px;
+      }
+      .paper hr {
+        border: 0;
+        border-bottom: 2px solid var(--border);
+        margin: 22px 0;
+      }
+      .paper h3 {
+        color: #067691;
+      }
+      .paper .total {
+        display: block;
+        font-size: 30px;
+        color: #06233a;
+      }
+      .billrow {
+        display: flex;
+        align-items: center;
+        gap: 15px;
+        flex-wrap: wrap;
+        padding: 18px 22px;
+        border-bottom: 1px solid var(--border);
+      }
+      .billrow .fill {
+        min-width: 155px;
+      }
+      .billrow small {
+        display: block;
+      }
+      @media (max-width: 760px) {
+        .ledger button {
+          padding: 0 10px;
+        }
+        .ledger small {
+          font-size: 12px;
+        }
+        .ledger {
+          padding: 15px 0;
+        }
+        .ledger strong {
+          font-size: clamp(16px, 5vw, 25px);
+        }
+        .top {
+          gap: 5px;
+        }
+        .top .btn,
+        .mode {
+          font-size: 14px;
+        }
+        .stat {
+          min-height: 88px;
+        }
+        .profile {
+          padding-bottom: 20px;
+        }
+        .intro {
+          flex-wrap: wrap;
+        }
+        .billrow {
+          padding: 14px;
+        }
+        .stat strong {
+          line-height: 1;
+        }
+        .ledger button {
+          align-content: start;
+        }
+      }
+      @media print {
+        body:has(.paper) #root,
+        dialog:has(.paper) .cap,
+        dialog:has(.paper) .action,
+        #toast {
+          display: none !important;
+        }
+        body,
+        dialog:has(.paper) {
+          background: white;
+          position: static;
+          overflow: visible;
+          max-height: none;
+          max-width: none;
+          width: 100%;
+          height: auto;
+          border: 0;
+          box-shadow: none;
+        }
+        dialog::backdrop {
+          background: white;
+        }
+      }
+      @media (max-width: 1000px) {
+        .side {
+          visibility: hidden;
+        }
+        .navopen .side {
+          visibility: visible;
+        }
+        .top .ghost {
+          font-size: 13px;
+          padding: 7px;
+        }
+      }
+      @media (max-width: 480px) {
+        .top .ghost svg,
+        .top .mode svg:last-child {
+          display: none;
+        }
+        .top .mode {
+          padding: 8px;
+        }
+        .top .btn {
+          padding: 10px;
+        }
+      }
+      .watchBand {
+        background: radial-gradient(ellipse at top right, #0a607a, transparent 67%), #06263e;
+        border-radius: 14px;
+        padding: 22px;
+        color: white;
+        margin-bottom: 16px;
+      }
+      .watchBand strong {
+        font:
+          700 29px/1.1 Shoulders,
+          Arial,
+          sans-serif;
+        text-transform: uppercase;
+      }
+      .watchBand p {
+        color: #cae5ef;
+        margin-top: 5px;
+      }
+      .watchHours,
+      .watchSteps {
+        display: grid;
+        grid-template-columns: repeat(6, minmax(0, 1fr));
+        gap: 7px;
+      }
+      .watchHours {
+        margin-top: 20px;
+      }
+      .watchHour {
+        border-top: 2px solid #52cde0;
+        color: white;
+        text-align: left;
+        display: grid;
+        gap: 4px;
+        align-content: start;
+        padding: 11px 10px;
+        border-radius: 0 0 7px 7px;
+        background: #ffffff0d;
+        font-size: 14px;
+      }
+      .watchHour b {
+        color: #ffdb6e;
+      }
+      .watchHour:hover,
+      .watchHour:focus-visible {
+        background: #ffffff24;
+      }
+      .watchSteps span {
+        height: 5px;
+        background: #d6e3eb;
+        border-radius: 9px;
+      }
+      .watchSteps .lit {
+        background: #007b96;
+      }
+      .workNote {
+        margin: 0 0 16px;
+        color: #49657a;
+        font-size: 14px;
+      }
+      .workGrid {
+        display: grid;
+        gap: 16px;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+      .workTile {
+        display: flex;
+        flex-direction: column;
+        gap: 14px;
+      }
+      .workTile h2 {
+        margin: 0 0 5px;
+        font-size: 21px;
+      }
+      .workTile p {
+        color: #425c71;
+        line-height: 1.42;
+      }
+      .workFoot {
+        margin-top: auto;
+        border-top: 1px solid var(--border);
+        padding-top: 14px;
+        display: grid;
+        gap: 12px;
+      }
+      .workFoot b {
+        font-size: 15px;
+        color: #006883;
+      }
+      .workJump {
+        margin-bottom: 20px;
+        display: flex;
+        align-items: center;
+        gap: 12px;
+        width: 100%;
+        text-align: left;
+        padding: 14px 18px;
+      }
+      .workJump small {
+        display: block;
+        margin-top: 3px;
+      }
+      .workJump svg {
+        color: #007995;
+        flex-shrink: 0;
+      }
+      .workJump:hover {
+        border-color: #07829d;
+      }
+      dialog summary {
+        cursor: pointer;
+        color: #006883;
+        font-weight: 600;
+      }
+      dialog details li {
+        margin: 6px 0;
+      }
+      @media (max-width: 1160px) {
+        .watchHours {
+          grid-template-columns: repeat(3, minmax(0, 1fr));
+        }
+      }
+      @media (max-width: 790px) {
+        .workGrid {
+          grid-template-columns: minmax(0, 1fr);
+        }
+        .watchBand {
+          padding: 16px;
+        }
+        .watchHour {
+          font-size: 13px;
+          padding: 9px 5px;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <div id="root"></div>
+    <dialog id="modal"></dialog>
+    <div id="toast" role="status"></div>
+    <script>
+      const icons = {
+        "layout-dashboard":
+          '<rect width="7" height="9" x="3" y="3" rx="1"/><rect width="7" height="5" x="14" y="3" rx="1"/><rect width="7" height="9" x="14" y="12" rx="1"/><rect width="7" height="5" x="3" y="16" rx="1"/>',
+        inbox:
+          '<polyline points="22 12 16 12 14 15 10 15 8 12 2 12"/><path d="M5.45 5.11 2 12v6a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2v-6l-3.45-6.89A2 2 0 0 0 16.76 4H7.24a2 2 0 0 0-1.79 1.11z"/>',
+        "contact-round":
+          '<path d="M16 2v2"/><path d="M17.915 22a6 6 0 0 0-12 0"/><path d="M8 2v2"/><circle cx="12" cy="12" r="4"/><rect x="3" y="4" width="18" height="18" rx="2"/>',
+        "users-round":
+          '<path d="M18 21a8 8 0 0 0-16 0"/><circle cx="10" cy="8" r="5"/><path d="M22 20c0-3.37-2-6.5-4-8a5 5 0 0 0-.45-8.3"/>',
+        "briefcase-business":
+          '<path d="M12 12h.01"/><path d="M16 6V4a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v2"/><path d="M22 13a18.15 18.15 0 0 1-20 0"/><rect width="20" height="14" x="2" y="6" rx="2"/>',
+        "calendar-days":
+          '<path d="M8 2v4"/><path d="M16 2v4"/><rect width="18" height="18" x="3" y="4" rx="2"/><path d="M3 10h18"/><path d="M8 14h.01"/><path d="M12 14h.01"/><path d="M16 14h.01"/><path d="M8 18h.01"/><path d="M12 18h.01"/><path d="M16 18h.01"/>',
+        "chart-no-axes-combined":
+          '<path d="M12 16v5"/><path d="M16 14v7"/><path d="M20 10v11"/><path d="m22 3-8.646 8.646a.5.5 0 0 1-.708 0L9.354 8.354a.5.5 0 0 0-.707 0L2 15"/><path d="M4 18v3"/><path d="M8 14v7"/>',
+        settings:
+          '<path d="M9.671 4.136a2.34 2.34 0 0 1 4.659 0 2.34 2.34 0 0 0 3.319 1.915 2.34 2.34 0 0 1 2.33 4.033 2.34 2.34 0 0 0 0 3.831 2.34 2.34 0 0 1-2.33 4.033 2.34 2.34 0 0 0-3.319 1.915 2.34 2.34 0 0 1-4.659 0 2.34 2.34 0 0 0-3.32-1.915 2.34 2.34 0 0 1-2.33-4.033 2.34 2.34 0 0 0 0-3.831A2.34 2.34 0 0 1 6.35 6.051a2.34 2.34 0 0 0 3.319-1.915"/><circle cx="12" cy="12" r="3"/>',
+        search: '<path d="m21 21-4.34-4.34"/><circle cx="11" cy="11" r="8"/>',
+        plus: '<path d="M5 12h14"/><path d="M12 5v14"/>',
+        bell: '<path d="M10.268 21a2 2 0 0 0 3.464 0"/><path d="M3.262 15.326A1 1 0 0 0 4 17h16a1 1 0 0 0 .74-1.673C19.41 13.956 18 12.499 18 8A6 6 0 0 0 6 8c0 4.499-1.411 5.956-2.738 7.326"/>',
+        phone:
+          '<path d="M13.832 16.568a1 1 0 0 0 1.213-.303l.355-.465A2 2 0 0 1 17 15h3a2 2 0 0 1 2 2v3a2 2 0 0 1-2 2A18 18 0 0 1 2 4a2 2 0 0 1 2-2h3a2 2 0 0 1 2 2v3a2 2 0 0 1-.8 1.6l-.468.351a1 1 0 0 0-.292 1.233 14 14 0 0 0 6.392 6.384"/>',
+        mail: '<path d="m22 7-8.991 5.727a2 2 0 0 1-2.009 0L2 7"/><rect x="2" y="4" width="20" height="16" rx="2"/>',
+        "message-square-text":
+          '<path d="M22 17a2 2 0 0 1-2 2H6.828a2 2 0 0 0-1.414.586l-2.202 2.202A.71.71 0 0 1 2 21.286V5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2z"/><path d="M7 11h10"/><path d="M7 15h6"/><path d="M7 7h8"/>',
+        globe:
+          '<circle cx="12" cy="12" r="10"/><path d="M12 2a14.5 14.5 0 0 0 0 20 14.5 14.5 0 0 0 0-20"/><path d="M2 12h20"/>',
+        "clock-3": '<circle cx="12" cy="12" r="10"/><path d="M12 6v6h4"/>',
+        "circle-check": '<circle cx="12" cy="12" r="10"/><path d="m9 12 2 2 4-4"/>',
+        "circle-check-big": '<path d="M21.801 10A10 10 0 1 1 17 3.335"/><path d="m9 11 3 3L22 4"/>',
+        "circle-alert":
+          '<circle cx="12" cy="12" r="10"/><line x1="12" x2="12" y1="8" y2="12"/><line x1="12" x2="12.01" y1="16" y2="16"/>',
+        "calendar-clock":
+          '<path d="M16 14v2.2l1.6 1"/><path d="M16 2v4"/><path d="M21 7.5V6a2 2 0 0 0-2-2H5a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h3.5"/><path d="M3 10h5"/><path d="M8 2v4"/><circle cx="16" cy="16" r="6"/>',
+        "chevron-right": '<path d="m9 18 6-6-6-6"/>',
+        "chevron-left": '<path d="m15 18-6-6 6-6"/>',
+        "chevron-down": '<path d="m6 9 6 6 6-6"/>',
+        menu: '<path d="M4 5h16"/><path d="M4 12h16"/><path d="M4 19h16"/>',
+        x: '<path d="M18 6 6 18"/><path d="m6 6 12 12"/>',
+        check: '<path d="M20 6 9 17l-5-5"/>',
+        send: '<path d="M14.536 21.686a.5.5 0 0 0 .937-.024l6.5-19a.496.496 0 0 0-.635-.635l-19 6.5a.5.5 0 0 0-.024.937l7.93 3.18a2 2 0 0 1 1.112 1.11z"/><path d="m21.854 2.147-10.94 10.939"/>',
+        dot: '<circle cx="12.1" cy="12.1" r="1"/>',
+        "square-pen":
+          '<path d="M12 3H5a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-7"/><path d="M18.375 2.625a1 1 0 0 1 3 3l-9.013 9.014a2 2 0 0 1-.853.505l-2.873.84a.5.5 0 0 1-.62-.62l.84-2.873a2 2 0 0 1 .506-.852z"/>',
+        pencil:
+          '<path d="M21.174 6.812a1 1 0 0 0-3.986-3.987L3.842 16.174a2 2 0 0 0-.5.83l-1.321 4.352a.5.5 0 0 0 .623.622l4.353-1.32a2 2 0 0 0 .83-.497z"/><path d="m15 5 4 4"/>',
+        history:
+          '<path d="M3 12a9 9 0 1 0 9-9 9.75 9.75 0 0 0-6.74 2.74L3 8"/><path d="M3 3v5h5"/><path d="M12 7v5l4 2"/>',
+        star: '<path d="M11.525 2.295a.53.53 0 0 1 .95 0l2.31 4.679a2.123 2.123 0 0 0 1.595 1.16l5.166.756a.53.53 0 0 1 .294.904l-3.736 3.638a2.123 2.123 0 0 0-.611 1.878l.882 5.14a.53.53 0 0 1-.771.56l-4.618-2.428a2.122 2.122 0 0 0-1.973 0L6.396 21.01a.53.53 0 0 1-.77-.56l.881-5.139a2.122 2.122 0 0 0-.611-1.879L2.16 9.795a.53.53 0 0 1 .294-.906l5.165-.755a2.122 2.122 0 0 0 1.597-1.16z"/>',
+        download:
+          '<path d="M12 15V3"/><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><path d="m7 10 5 5 5-5"/>',
+        play: '<path d="M5 5a2 2 0 0 1 3.008-1.728l11.997 6.998a2 2 0 0 1 .003 3.458l-12 7A2 2 0 0 1 5 19z"/>',
+        pause:
+          '<rect x="14" y="3" width="5" height="18" rx="1"/><rect x="5" y="3" width="5" height="18" rx="1"/>',
+        "list-filter": '<path d="M2 5h20"/><path d="M6 12h12"/><path d="M9 19h6"/>',
+        "circle-user-round":
+          '<path d="M18 20a6 6 0 0 0-12 0"/><circle cx="12" cy="10" r="4"/><circle cx="12" cy="12" r="10"/>',
+        "user-round": '<circle cx="12" cy="8" r="5"/><path d="M20 21a8 8 0 0 0-16 0"/>',
+        "map-pin":
+          '<path d="M20 10c0 4.993-5.539 10.193-7.399 11.799a1 1 0 0 1-1.202 0C9.539 20.193 4 14.993 4 10a8 8 0 0 1 16 0"/><circle cx="12" cy="10" r="3"/>',
+        copy: '<rect width="14" height="14" x="8" y="8" rx="2" ry="2"/><path d="M4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2"/>',
+        "messages-square":
+          '<path d="M16 10a2 2 0 0 1-2 2H6.828a2 2 0 0 0-1.414.586l-2.202 2.202A.71.71 0 0 1 2 14.286V4a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2z"/><path d="M20 9a2 2 0 0 1 2 2v10.286a.71.71 0 0 1-1.212.502l-2.202-2.202A2 2 0 0 0 17.172 19H10a2 2 0 0 1-2-2v-1"/>',
+        "folder-open":
+          '<path d="m6 14 1.5-2.9A2 2 0 0 1 9.24 10H20a2 2 0 0 1 1.94 2.5l-1.54 6a2 2 0 0 1-1.95 1.5H4a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h3.9a2 2 0 0 1 1.69.9l.81 1.2a2 2 0 0 0 1.67.9H18a2 2 0 0 1 2 2v2"/>',
+        wallet:
+          '<path d="M19 7V4a1 1 0 0 0-1-1H5a2 2 0 0 0 0 4h15a1 1 0 0 1 1 1v4h-3a2 2 0 0 0 0 4h3a1 1 0 0 0 1-1v-2a1 1 0 0 0-1-1"/><path d="M3 5v14a2 2 0 0 0 2 2h15a1 1 0 0 0 1-1v-4"/>',
+        banknote:
+          '<rect width="20" height="12" x="2" y="6" rx="2"/><circle cx="12" cy="12" r="2"/><path d="M6 12h.01M18 12h.01"/>',
+        "clipboard-list":
+          '<rect width="8" height="4" x="8" y="2" rx="1" ry="1"/><path d="M16 4h2a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h2"/><path d="M12 11h4"/><path d="M12 16h4"/><path d="M8 11h.01"/><path d="M8 16h.01"/>',
+        "calendar-check-2":
+          '<path d="M8 2v4"/><path d="M16 2v4"/><path d="M21 14V6a2 2 0 0 0-2-2H5a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h8"/><path d="M3 10h18"/><path d="m16 20 2 2 4-4"/>',
+        "sticky-note":
+          '<path d="M21 9a2.4 2.4 0 0 0-.706-1.706l-3.588-3.588A2.4 2.4 0 0 0 15 3H5a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2z"/><path d="M15 3v5a1 1 0 0 0 1 1h5"/>',
+        "building-2":
+          '<path d="M10 12h4"/><path d="M10 8h4"/><path d="M14 21v-3a2 2 0 0 0-4 0v3"/><path d="M6 10H4a2 2 0 0 0-2 2v7a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2V9a2 2 0 0 0-2-2h-2"/><path d="M6 21V5a2 2 0 0 1 2-2h8a2 2 0 0 1 2 2v16"/>',
+        files:
+          '<path d="M15 2h-4a2 2 0 0 0-2 2v11a2 2 0 0 0 2 2h8a2 2 0 0 0 2-2V8"/><path d="M16.706 2.706A2.4 2.4 0 0 0 15 2v5a1 1 0 0 0 1 1h5a2.4 2.4 0 0 0-.706-1.706z"/><path d="M5 7a2 2 0 0 0-2 2v11a2 2 0 0 0 2 2h8a2 2 0 0 0 1.732-1"/>',
+        "panel-left": '<rect width="18" height="18" x="3" y="3" rx="2"/><path d="M9 3v18"/>',
+        "calendar-range":
+          '<rect width="18" height="18" x="3" y="4" rx="2"/><path d="M16 2v4"/><path d="M3 10h18"/><path d="M8 2v4"/><path d="M17 14h-6"/><path d="M13 18H7"/><path d="M7 14h.01"/><path d="M17 18h.01"/>',
+        archive:
+          '<rect width="20" height="5" x="2" y="3" rx="1"/><path d="M4 8v11a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8"/><path d="M10 12h4"/>',
+        "refresh-cw":
+          '<path d="M3 12a9 9 0 0 1 9-9 9.75 9.75 0 0 1 6.74 2.74L21 8"/><path d="M21 3v5h-5"/><path d="M21 12a9 9 0 0 1-9 9 9.75 9.75 0 0 1-6.74-2.74L3 16"/><path d="M8 16H3v5"/>',
+        "undo-2":
+          '<path d="M9 14 4 9l5-5"/><path d="M4 9h10.5a5.5 5.5 0 0 1 5.5 5.5a5.5 5.5 0 0 1-5.5 5.5H11"/>',
+        "external-link":
+          '<path d="M15 3h6v6"/><path d="M10 14 21 3"/><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/>',
+        "file-text":
+          '<path d="M6 22a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h8a2.4 2.4 0 0 1 1.704.706l3.588 3.588A2.4 2.4 0 0 1 20 8v12a2 2 0 0 1-2 2z"/><path d="M14 2v5a1 1 0 0 0 1 1h5"/><path d="M10 9H8"/><path d="M16 13H8"/><path d="M16 17H8"/>',
+        smartphone:
+          '<rect width="14" height="20" x="5" y="2" rx="2" ry="2"/><path d="M12 18h.01"/>',
+        "mouse-pointer-click":
+          '<path d="M14 4.1 12 6"/><path d="m5.1 8-2.9-.8"/><path d="m6 12-1.9 2"/><path d="M7.2 2.2 8 5.1"/><path d="M9.037 9.69a.498.498 0 0 1 .653-.653l11 4.5a.5.5 0 0 1-.074.949l-4.349 1.041a1 1 0 0 0-.74.739l-1.04 4.35a.5.5 0 0 1-.95.074z"/>',
+        radio:
+          '<path d="M16.247 7.761a6 6 0 0 1 0 8.478"/><path d="M19.075 4.933a10 10 0 0 1 0 14.134"/><path d="M4.925 19.067a10 10 0 0 1 0-14.134"/><path d="M7.753 16.239a6 6 0 0 1 0-8.478"/><circle cx="12" cy="12" r="2"/>',
+        "file-down":
+          '<path d="M6 22a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h8a2.4 2.4 0 0 1 1.704.706l3.588 3.588A2.4 2.4 0 0 1 20 8v12a2 2 0 0 1-2 2z"/><path d="M14 2v5a1 1 0 0 0 1 1h5"/><path d="M12 18v-6"/><path d="m9 15 3 3 3-3"/>',
+        "user-round-plus":
+          '<path d="M2 21a8 8 0 0 1 13.292-6"/><circle cx="10" cy="8" r="5"/><path d="M19 16v6"/><path d="M22 19h-6"/>',
+        timer:
+          '<line x1="10" x2="14" y1="2" y2="2"/><line x1="12" x2="15" y1="14" y2="11"/><circle cx="12" cy="14" r="8"/>',
+        "circle-dollar-sign":
+          '<circle cx="12" cy="12" r="10"/><path d="M16 8h-6a2 2 0 1 0 0 4h4a2 2 0 1 1 0 4H8"/><path d="M12 18V6"/>',
+        "cloud-check":
+          '<path d="m17 15-5.5 5.5L9 18"/><path d="M5.516 16.07A7 7 0 1 1 15.71 8h1.79a4.5 4.5 0 0 1 3.501 7.327"/>',
+        "circle-dashed":
+          '<path d="M10.1 2.182a10 10 0 0 1 3.8 0"/><path d="M13.9 21.818a10 10 0 0 1-3.8 0"/><path d="M17.609 3.721a10 10 0 0 1 2.69 2.7"/><path d="M2.182 13.9a10 10 0 0 1 0-3.8"/><path d="M20.279 17.609a10 10 0 0 1-2.7 2.69"/><path d="M21.818 10.1a10 10 0 0 1 0 3.8"/><path d="M3.721 6.391a10 10 0 0 1 2.7-2.69"/><path d="M6.391 20.279a10 10 0 0 1-2.69-2.7"/>',
+        "arrow-up-right": '<path d="M7 7h10v10"/><path d="M7 17 17 7"/>',
+        "notebook-text":
+          '<path d="M2 6h4"/><path d="M2 10h4"/><path d="M2 14h4"/><path d="M2 18h4"/><rect width="16" height="20" x="4" y="2" rx="2"/><path d="M9.5 8h5"/><path d="M9.5 12H16"/><path d="M9.5 16H14"/>',
+        "list-checks":
+          '<path d="M13 5h8"/><path d="M13 12h8"/><path d="M13 19h8"/><path d="m3 17 2 2 4-4"/><path d="m3 7 2 2 4-4"/>',
+        "link-2":
+          '<path d="M9 17H7A5 5 0 0 1 7 7h2"/><path d="M15 7h2a5 5 0 1 1 0 10h-2"/><line x1="8" x2="16" y1="12" y2="12"/>',
+      };
+      const $ = (s) => document.querySelector(s),
+        esc = (s) =>
+          String(s ?? "").replace(
+            /[&<>"']/g,
+            (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" })[c],
+          );
+      const svg = (k) =>
+        '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">' +
+        icons[k] +
+        "</svg>";
+      document.documentElement.style.setProperty(
+        "--down",
+        'url("data:image/svg+xml,' +
+          encodeURIComponent(
+            svg("chevron-down")
+              .replace("currentColor", "#d9cbeb")
+              .replace("viewBox", 'xmlns="http://www.w3.org/2000/svg" viewBox'),
+          ) +
+          '")',
+      );
+      const btn = (a, l, i = "", style = "btn", title = "") =>
+        '<button type="button" class="' +
+        style +
+        '" data-a="' +
+        a +
+        '" ' +
+        (title ? 'aria-label="' + esc(title) + '" title="' + esc(title) + '"' : "") +
+        ">" +
+        (i ? svg(i) : "") +
+        l +
+        "</button>";
+      const tag = (s, c = "gray") => '<span class="status ' + c + '">' + esc(s) + "</span>";
+      const now = () => Date.now(),
+        money = (n) =>
+          Number(n || 0).toLocaleString("en-US", {
+            style: "currency",
+            currency: "USD",
+            maximumFractionDigits: 2,
+            minimumFractionDigits: 0,
+          }),
+        uid = () => crypto.randomUUID();
+      function day(n = 0) {
+        let d = new Date();
+        d.setDate(d.getDate() + n);
+        return [
+          d.getFullYear(),
+          String(d.getMonth() + 1).padStart(2, "0"),
+          String(d.getDate()).padStart(2, "0"),
+        ].join("-");
+      }
+      const fmt = (d, long = false) =>
+        d
+          ? new Date(d + "T12:00").toLocaleDateString(
+              "en-US",
+              long
+                ? { weekday: "long", month: "long", day: "numeric" }
+                : { month: "short", day: "numeric", year: "numeric" },
+            )
+          : "Unscheduled";
+      const clock = (t) =>
+        t
+          ? new Date("2025-01-01T" + t).toLocaleTimeString("en-US", {
+              hour: "numeric",
+              minute: "2-digit",
+            })
+          : "All day";
+      const ago = (d) => {
+        const m = Math.max(0, Math.floor((now() - d) / 60000));
+        return m < 1
+          ? "Just now"
+          : m < 60
+            ? m + "m ago"
+            : m < 1440
+              ? Math.floor(m / 60) + "h ago"
+              : Math.floor(m / 1440) + "d ago";
+      };
+      const stage = ["New", "Contacted", "Quoted", "Booked", "Lost"],
+        states = ["Scheduled", "In progress", "On hold", "Completed", "Canceled"],
+        channels = ["Website form", "Phone", "Text", "Email", "In person"],
+        sources = [
+          "Website",
+          "Google Ads",
+          "Google search",
+          "Local Services Ads",
+          "Facebook / Instagram",
+          "Referral",
+          "Returning customer",
+          "Email outreach",
+          "Other",
+          "Unknown",
+        ];
+      const leadOpen = (l) => !["Booked", "Lost"].includes(l.stage),
+        due = (l) => leadOpen(l) && !l.paused && l.due && l.due <= day(),
+        active = (j) => states.slice(0, 3).includes(j.state);
+      const shade = (s) =>
+        ({
+          "In progress": "green",
+          Completed: "green",
+          New: "blue",
+          Scheduled: "blue",
+          "On hold": "yellow",
+          Quoted: "purple",
+          Booked: "green",
+          Contacted: "yellow",
+          Lost: "gray",
+        })[s] || "gray";
+      const event = (type, text, ts = now()) => ({ type, text, ts });
+      function seed() {
+        const names = [
+          "Olivia Bennett",
+          "Marcus Reed",
+          "Sofia Ramirez",
+          "Ethan Walker",
+          "Avery Brooks",
+          "Lena Park",
+          "Noah Patel",
+          "James Carter",
+          "Mia Collins",
+          "Lucas Price",
+          "Isabel Ruiz",
+          "Owen Blake",
+        ];
+        const org = [
+          "",
+          "",
+          "Canal Point HOA",
+          "",
+          "",
+          "",
+          "",
+          "Marlin Cove Marina",
+          "",
+          "Cedar Landing HOA",
+          "",
+          "Shoreline Retail Group",
+        ];
+        const cs = names.map((name, i) => ({
+          id: "c" + i,
+          name,
+          org: org[i],
+          phone: "(386) 555-01" + (10 + i),
+          email: name.split(" ")[0].toLowerCase() + "@example.com",
+          address: ["Palm Coast, FL", "Flagler Beach, FL", "Ormond Beach, FL"][i % 3],
+          notes: "",
+          ts: now() - (14 + i * 9) * 86400000,
+          events: [],
+        }));
+        const ls = [
+          "Our seawall is leaning near the dock. Can I send photos?",
+          "Missed call about a dock repair",
+          "Can you include the tiebacks in our estimate?",
+          "Do you work on house foundations near the water?",
+          "Can we meet at the site next week?",
+          "When could you start the coquina wall?",
+          "I have plans ready for a new boardwalk.",
+          "Ready for the marina dock rebuild.",
+        ].map((msg, i) => {
+          const ts = now() - [6, 23, 68, 124, 280, 550, 2400, 8500][i] * 60000,
+            ch = channels[[0, 1, 2, 3, 0, 3, 1, 0][i]],
+            stage0 = stage[[0, 0, 2, 0, 1, 2, 1, 3][i]];
+          return {
+            id: "l" + i,
+            customer: "c" + i,
+            title: [
+              "Vinyl seawall repair",
+              "Dock repair",
+              "HOA seawall replacement",
+              "Helical pile foundation",
+              "Commercial renovation",
+              "Coquina seawall",
+              "Boardwalk construction",
+              "Marina dock rebuild",
+            ][i],
+            channel: ch,
+            source: sources[[0, 1, 4, 2, 0, 5, 2, 1][i]],
+            stage: stage0,
+            waiting: i < 4,
+            missed: i === 1,
+            due: i === 1 ? day() : i === 4 ? day(-1) : i === 5 ? day() : i === 6 ? day(1) : "",
+            amount: [0, 0, 118000, 0, 0, 46500, 0, 147000][i],
+            ts,
+            updated: ts,
+            events: [
+              event("Incoming", msg, ts),
+              ...(i >= 4
+                ? [event("Reply logged", "Sent details about the next steps.", ts + 60000)]
+                : []),
+            ],
+          };
+        });
+        const js = [
+          "Marina dock rebuild",
+          "Canal lot \u00b7 Site visit",
+          "Boardwalk inspection",
+          "Vinyl wall replacement",
+          "Retail foundation",
+          "Dock framing",
+          "Seawall cap repair",
+          "Timber pier repair",
+          "Boardwalk extension",
+        ].map((title, i) => {
+          let d = [0, 0, 0, 0, 1, 3, -14, -45, -64][i],
+            date = day(d),
+            state = states[[1, 0, 0, 2, 1, 0, 3, 3, 3][i]];
+          return {
+            id: "j" + i,
+            customer: "c" + [7, 8, 9, 10, 11, 8, 8, 7, 9][i],
+            title,
+            date,
+            time: ["09:00", "11:30", "14:00", "16:00", "10:00", "15:00", "", "", ""][i],
+            state,
+            amount: [147000, 0, 0, 68000, 125000, 24500, 14000, 24000, 38000][i],
+            lead: i === 0 ? "l7" : "",
+            crew: ["Marine crew", "Jeffrey", "Jeffrey", "Marine crew", "Foundation crew"][i] || "",
+            permit: i === 3 ? "Awaiting permit" : i === 1 || i === 2 ? "To confirm" : "Issued",
+            invoice:
+              i === 0 || i >= 6
+                ? {
+                    number: "LC-" + (204 + i),
+                    issued: day(-21),
+                    due: day(i === 0 ? 7 : -3),
+                    description: title,
+                    total: [49000, 0, 0, 0, 0, 0, 14000, 24000, 38000][i],
+                    paid: i === 6 ? 5000 : i === 7 ? 24000 : i === 8 ? 38000 : 15000,
+                  }
+                : undefined,
+            details:
+              [
+                "Confirm piling delivery and access.",
+                "Measure frontage and photograph the failing cap.",
+                "Walk the site with the property manager.",
+                "Waiting for permit approval before mobilizing.",
+              ][i] || "",
+            done: i >= 6 ? date : "",
+            ts: now() - 86400000 * (10 + Math.abs(d)),
+            events: [
+              event("Job created", title, now() - 86400000 * (10 + Math.abs(d))),
+              ...(i >= 6 ? [event("Completed", title, new Date(date + "T12:00").getTime())] : []),
+            ],
+          };
+        });
+        return { customers: cs, leads: ls, jobs: js };
+      }
+
+      let data,
+        mode,
+        view = "Overview",
+        filter = "All",
+        timer,
+        saving = false,
+        selectedDay = day(),
+        listQuery = "",
+        serverReady = false;
+      const md = $("#modal"),
+        C = (id) => data.customers.find((x) => x.id === id),
+        J = (id) => data.jobs.find((x) => x.id === id),
+        L = (id) => data.leads.find((x) => x.id === id);
+      const ordered = (xs) => [...xs].sort((a, b) => (b.updated || b.ts) - (a.updated || a.ts)),
+        jobsort = (xs) =>
+          [...xs].sort((a, b) =>
+            (a.date + (a.time || "00:00")).localeCompare(b.date + (b.time || "00:00")),
+          );
+      const pending = () => ordered(data.leads.filter((l) => l.waiting)),
+        current = () => jobsort(data.jobs.filter(active));
+      const calc = () => [
+        data.leads.filter((l) => l.stage === "New").length,
+        pending().length,
+        current().length,
+        data.leads.filter(due).length,
+      ];
+      const navs = {
+        Overview: "layout-dashboard",
+        Inbox: "inbox",
+        Jobs: "briefcase-business",
+        Schedule: "calendar-days",
+        Customers: "users-round",
+        Billing: "wallet",
+        "Find work": "radio",
+        "Email desk": "mail",
+        "Market watch": "globe",
+        Reports: "chart-no-axes-combined",
+        Opportunities: "star",
+        Workspace: "settings",
+      };
+      function ava(c, ch = "") {
+        let i = [...c.name].reduce((a, b) => a + b.charCodeAt(0), 0) % 5;
+        return (
+          '<span class="ava ' +
+          ["green", "purple", "yellow", "blue", "coral"][i] +
+          '">' +
+          esc(
+            c.name
+              .split(/\s+/)
+              .slice(0, 2)
+              .map((a) => a[0])
+              .join("")
+              .toUpperCase(),
+          ) +
+          (ch
+            ? "<i>" +
+              svg(
+                ["globe", "phone", "message-square-text", "mail", "contact-round"][
+                  channels.indexOf(ch)
+                ],
+              ) +
+              "</i>"
+            : "") +
+          "</span>"
+        );
+      }
+      const header = (a, b = "", c = "") =>
+        '<div class="split intro"><div><h1>' + a + "</h1><p>" + b + "</p></div>" + c + "</div>";
+      const cap = (a, b = "") => '<div class="split cap"><h2>' + a + "</h2>" + b + "</div>";
+      const empty = (a, b = "") =>
+        '<div class="empty">' + svg("circle-check") + "<b>" + a + "</b>" + b + "</div>";
+      const tabs = (list, labels = {}) =>
+        '<div class="tabs">' +
+        Object.entries(list)
+          .map(([k, v]) =>
+            btn(
+              "tab:" + k,
+              (labels[k] || k) + " <em>" + v.length + "</em>",
+              "",
+              filter === k ? "sel" : "",
+            ),
+          )
+          .join("") +
+        "</div>";
+      function render() {
+        const count = calc();
+        const item = (s) =>
+          btn(
+            "nav:" + s,
+            s + (s === "Inbox" && count[1] ? '<span class="badge">' + count[1] + "</span>" : ""),
+            navs[s],
+            view === s ? "on" : "",
+          );
+        $("#root").innerHTML =
+          '<div class="navcover" data-a="menu"></div><aside class="side"><div class="brand horizontal"><div class="logo"><svg viewBox="0 0 120 72" aria-hidden="true"><path d="M16 36 60 7l44 29" fill="none" stroke="#ffc92e" stroke-width="8" stroke-linejoin="round" stroke-linecap="round"/><path d="M82 17V8h10v16" fill="none" stroke="#ffc92e" stroke-width="6" stroke-linejoin="round"/><g fill="#9fb2bf"><rect x="10" y="42" width="22" height="12" rx="4"/><rect x="34" y="42" width="22" height="12" rx="4"/><rect x="58" y="42" width="22" height="12" rx="4"/><rect x="82" y="42" width="22" height="12" rx="4"/></g><path d="M6 66q13-12 26 0t26 0t26 0t26 0" fill="none" stroke="#1fb4d6" stroke-width="6" stroke-linecap="round"/></svg></div><div><b>Lad’s Coastal</b><span>Business Hub</span></div></div><div class="lab">Workspace</div>' +
+          Object.keys(navs).slice(0, 5).map(item).join("") +
+          '<div style="height:21px"></div><div class="lab">Business</div>' +
+          item("Billing") +
+          item("Reports") +
+          item("Find work") +
+          item("Email desk") +
+          item("Market watch") +
+          item("Opportunities") +
+          '<div class="space"></div>' +
+          item("Workspace") +
+          '<div class="profile horizontal"><span class="ava">JL</span><div><b>Jeffrey Lademann</b><br><small>Owner</small></div></div></aside><main><div class="top horizontal">' +
+          btn("menu", "", "menu", "icon mobile", "Menu") +
+          btn(
+            "search",
+            "<span>Search customers, leads or jobs</span><kbd>/</kbd>",
+            "search",
+            "search",
+            "Search records",
+          ) +
+          (embedded ? btn("leave", "Admin", "chevron-left", "ghost") : "") +
+          btn(
+            "switch",
+            (mode === "demo" ? "Demo data" : "Company records") + svg("chevron-down"),
+            mode === "demo" ? "files" : "cloud-check",
+            "mode " + (mode === "live" ? "live" : ""),
+          ) +
+          btn("new", '<span>New<span class="wide"> record</span></span>', "plus") +
+          '</div><div id="page"></div></main>';
+        $("#page").innerHTML = {
+          Overview: overview,
+          Inbox: inbox,
+          Jobs: jobs,
+          Schedule: schedule,
+          Customers: customers,
+          Billing: invoices,
+          "Find work": radar,
+          "Email desk": mailDesk,
+          "Market watch": market,
+          Reports: reports,
+          Opportunities: opportunities,
+          Workspace: workspace,
+        }[view]();
+        if ($("#find"))
+          $("#find").oninput = (e) => {
+            listQuery = e.target.value;
+            $("#results").innerHTML = results();
+          };
+        if ($("#selday"))
+          $("#selday").onchange = (e) => {
+            if (e.target.value) {
+              selectedDay = e.target.value;
+              render();
+            }
+          };
+      }
+      function leadrow(l, compact = false) {
+        const c = C(l.customer),
+          last = [...l.events].reverse().find((e) => e.type === "Incoming") || l.events[0];
+        return (
+          '<button class="row" data-a="lead:' +
+          l.id +
+          '">' +
+          ava(c, l.channel) +
+          '<span class="fill"><strong>' +
+          esc(c.name) +
+          '</strong><small class="truncate">' +
+          esc(compact ? last.text : [l.title, c.org].filter(Boolean).join(" · ")) +
+          "</small>" +
+          (compact ? "" : '<small class="truncate">' + esc(last.text) + "</small>") +
+          '</span><span class="end"><span class="time ' +
+          (l.waiting && now() - last.ts > 3600000 ? "red" : "") +
+          '">' +
+          (due(l) && !l.waiting ? "Due " + fmt(l.due) : ago(l.waiting ? last.ts : l.updated)) +
+          "</span>" +
+          (compact
+            ? ""
+            : tag(l.waiting ? "Unanswered" : l.stage, l.waiting ? "coral" : shade(l.stage))) +
+          "</span>" +
+          svg("chevron-right").replace("<svg", '<svg class="texticon"') +
+          "</button>"
+        );
+      }
+      function schedrow(j) {
+        const c = C(j.customer);
+        return (
+          '<button class="row schedule" data-a="job:' +
+          j.id +
+          '"><span class="slot">' +
+          clock(j.time) +
+          '</span><span class="stripe ' +
+          shade(j.state) +
+          '"></span><span class="fill"><strong>' +
+          esc(j.title) +
+          '</strong><small class="truncate">' +
+          esc(c.org || c.name) +
+          "</small></span>" +
+          svg("chevron-right").replace("<svg", '<svg class="texticon"') +
+          "</button>"
+        );
+      }
+      function overview() {
+        const q = pending(),
+          today = current().filter((x) => x.date === day()),
+          counts = calc();
+        const blocks = ["Incoming", "Unanswered", "Current jobs", "Follow-ups due"]
+          .map((s, i) =>
+            btn(
+              [
+                "nav:Inbox:Incoming",
+                "nav:Inbox:Unanswered",
+                "nav:Jobs:Current",
+                "nav:Inbox:Follow-ups due",
+              ][i],
+              "<div><small>" +
+                s +
+                "</small><strong>" +
+                counts[i] +
+                '</strong></div><span class="badgeicon ' +
+                ["blue", "coral", "green", "purple"][i] +
+                '">' +
+                svg(["inbox", "message-square-text", "briefcase-business", "calendar-clock"][i]) +
+                "</span>",
+              "",
+              "stat card",
+            ),
+          )
+          .join("");
+        return (
+          header(
+            "Today’s <em>overview</em>",
+            counts[1] + " waiting for a reply · " + today.length + " on the schedule today",
+            '<div class="date horizontal">' + svg("calendar-days") + fmt(day(), true) + "</div>",
+          ) +
+          '<div class="grid stats">' +
+          blocks +
+          "</div>" +
+          ledger() +
+          (mode === "demo"
+            ? btn(
+                "nav:Find work",
+                '<span class="fill"><b>Find work</b><small>Explore local bids and replay six daily scans</small></span>' +
+                  svg("chevron-right"),
+                "radio",
+                "workJump card",
+              )
+            : "") +
+          '<div class="grid columns"><section class="card">' +
+          cap(
+            'Needs a reply <span class="counter coral">' + q.length + "</span>",
+            btn("nav:Inbox:Unanswered", "Open inbox", "", "link"),
+          ) +
+          (q
+            .slice(0, 4)
+            .map((l) => leadrow(l, true))
+            .join("") || empty("All caught up", btn("addLead", "Add a lead", "plus", "link"))) +
+          '</section><section class="card">' +
+          cap("Today’s schedule", btn("nav:Schedule", "View all", "", "link")) +
+          (today.slice(0, 4).map(schedrow).join("") ||
+            empty("No jobs scheduled today", btn("addJob", "Add a job", "plus", "link"))) +
+          "</section></div>" +
+          jobtable(
+            current().slice(0, 5),
+            cap("Current jobs", btn("nav:Jobs:Current", "View all jobs", "", "link")),
+          )
+        );
+      }
+      function inbox() {
+        let all = ordered(data.leads),
+          options = {
+            All: all,
+            Incoming: all.filter((l) => l.stage === "New"),
+            Unanswered: pending(),
+            Callbacks: all.filter((l) => l.missed && l.waiting),
+            "Follow-ups due": all.filter(due),
+            Contacted: all.filter((l) => l.stage === "Contacted"),
+            Quoted: all.filter((l) => l.stage === "Quoted"),
+            Closed: all.filter((l) => !leadOpen(l)),
+          };
+        return (
+          header(
+            "Lead inbox",
+            "Incoming leads are new. Unanswered leads still need a reply.",
+            btn("addLead", "Add lead", "plus", "btn tight"),
+          ) +
+          tabs(options) +
+          '<div class="card">' +
+          (options[filter].map((l) => leadrow(l)).join("") || empty("Nothing in this view")) +
+          "</div>"
+        );
+      }
+      function tbl(headers, rows, cls = "tablecard") {
+        return (
+          '<div class="' +
+          cls +
+          '"><table><thead><tr>' +
+          headers
+            .map(
+              (x, i) =>
+                '<th class="' +
+                (x.startsWith("$") ? "money" : "") +
+                '">' +
+                x.replace(/^\$/, "") +
+                "</th>",
+            )
+            .join("") +
+          "</tr></thead><tbody>" +
+          rows +
+          "</tbody></table></div>"
+        );
+      }
+      const tr = (a, cells) =>
+        "<tr " +
+        (a ? 'data-a="' + a + '" tabindex="0" role="button"' : "") +
+        ">" +
+        cells
+          .map((x) => "<td " + (x.startsWith("$") ? 'class="money"' : "") + ">" + x + "</td>")
+          .join("") +
+        "</tr>";
+      function jobtable(js, h = "") {
+        return (
+          '<section class="card">' +
+          h +
+          (js.length
+            ? tbl(
+                ["Project", "Status", "Customer", "Date", "$Value"],
+                js
+                  .map((j) =>
+                    tr("job:" + j.id, [
+                      "<strong>" +
+                        esc(j.title) +
+                        '</strong><small class="sub">' +
+                        esc([j.permit, j.crew].filter(Boolean).join(" · ")) +
+                        "</small>",
+                      tag(j.state, shade(j.state)),
+                      esc(C(j.customer).org || C(j.customer).name),
+                      '<span class="' +
+                        (active(j) && j.date < day() ? "red" : "") +
+                        '">' +
+                        fmt(j.done || j.date) +
+                        "</span>",
+                      money(j.amount),
+                    ]),
+                  )
+                  .join(""),
+              )
+            : empty("No jobs here yet", btn("addJob", "New job", "plus", "link"))) +
+          "</section>"
+        );
+      }
+      function jobs() {
+        let all = jobsort(data.jobs),
+          options = {
+            Current: current(),
+            Scheduled: all.filter((j) => j.state === "Scheduled"),
+            "In progress": all.filter((j) => j.state === "In progress"),
+            "On hold": all.filter((j) => j.state === "On hold"),
+            Completed: all.filter((j) => j.done).sort((a, b) => b.done.localeCompare(a.done)),
+            Canceled: all.filter((j) => j.state === "Canceled"),
+          };
+        return (
+          header(
+            "Jobs",
+            "Open a project to update its status, date or notes.",
+            btn("addJob", "Add job", "plus", "btn tight"),
+          ) +
+          tabs(options) +
+          jobtable(options[filter])
+        );
+      }
+      function schedule() {
+        let js = current().filter((j) => j.date >= selectedDay),
+          leads = data.leads.filter((l) => leadOpen(l) && l.due >= selectedDay),
+          dates = [
+            ...new Set([selectedDay, ...js.map((x) => x.date), ...leads.map((x) => x.due)]),
+          ].sort();
+        return (
+          header(
+            "Schedule",
+            "Current jobs and follow-ups from the selected date.",
+            btn("addJob", "Add job", "plus", "btn tight"),
+          ) +
+          '<div class="action" style="margin-bottom:22px"><input type="date" aria-label="Start date" id="selday" style="width:180px" value="' +
+          selectedDay +
+          '">' +
+          btn("today", "Today", "", "ghost") +
+          "</div>" +
+          dates
+            .map(
+              (d) =>
+                '<div class="card daygroup"><div class="cap split"><b>' +
+                (d === day() ? "Today · " : "") +
+                fmt(d, true) +
+                "</b>" +
+                btn("addJob::" + d, "", "plus", "icon", "Schedule a job") +
+                "</div>" +
+                ([
+                  ...js.filter((j) => j.date === d).map(schedrow),
+                  ...leads
+                    .filter((l) => l.due === d)
+                    .map(
+                      (l) =>
+                        '<button class="row" data-a="lead:' +
+                        l.id +
+                        '">' +
+                        tag("Follow-up", "purple") +
+                        '<div class="fill"><b>' +
+                        esc(C(l.customer).name) +
+                        "</b><small>" +
+                        esc(l.title) +
+                        "</small></div></button>",
+                    ),
+                ].join("") || empty("Nothing on this date")) +
+                "</div>",
+            )
+            .join("")
+        );
+      }
+      const matches = (c, q) =>
+        [c.name, c.org, c.phone, c.email, c.address].join(" ").toLowerCase().includes(q) ||
+        (/\d{3}/.test(q) && c.phone.replace(/\D/g, "").includes(q.replace(/\D/g, "")));
+      function results() {
+        let q = listQuery.trim().toLowerCase(),
+          cs = data.customers
+            .filter((c) => matches(c, q))
+            .sort((a, b) => a.name.localeCompare(b.name));
+        return cs.length
+          ? tbl(
+              ["Customer", "Current jobs", "Past jobs", "Last completed", "$Completed value"],
+              cs
+                .map((c) => {
+                  let js = data.jobs.filter((j) => j.customer === c.id),
+                    past = js.filter((j) => j.done).sort((a, b) => b.done.localeCompare(a.done));
+                  return tr("customer:" + c.id, [
+                    '<div class="horizontal">' +
+                      ava(c) +
+                      "<div><b>" +
+                      esc(c.name) +
+                      '</b><small class="sub">' +
+                      esc(c.org || c.phone) +
+                      "</small></div></div>",
+                    tag(js.filter(active).length + " current", "green"),
+                    past.length + " completed",
+                    past.length ? fmt(past[0].done) : "—",
+                    money(past.reduce((s, j) => s + j.amount, 0)),
+                  ]);
+                })
+                .join(""),
+            )
+          : empty("No matching customers");
+      }
+      function customers() {
+        return (
+          header(
+            "Customers",
+            "One profile for every customer, across all their jobs.",
+            btn("addCustomer", "Add customer", "plus", "btn tight"),
+          ) +
+          '<div class="card"><div class="panel"><input id="find" type="search" placeholder="Search by name, company, email or phone" value="' +
+          esc(listQuery) +
+          '" aria-label="Search customers"></div><div id="results">' +
+          results() +
+          "</div></div>"
+        );
+      }
+      function opportunities() {
+        const quotes = data.leads.filter((l) => l.stage === "Quoted" && !l.waiting && !l.paused),
+          callbacks = data.leads.filter((l) => l.waiting && l.missed),
+          late = current().filter((j) => j.date < day() || j.state === "On hold"),
+          dueQuotes = quotes.filter(due),
+          dueOther = data.leads.filter((l) => due(l) && !l.waiting && l.stage !== "Quoted");
+        const waits = data.leads.filter((l) => l.waiting && !l.missed);
+        let cards = [];
+        function rec(title, body, button, act, color = "green", icon = "clock-3") {
+          cards.push(
+            '<div class="card panel stack"><div class="horizontal"><span class="icon ' +
+              color +
+              '">' +
+              svg(icon) +
+              '</span><h2 style="margin:0">' +
+              esc(title) +
+              '</h2></div><p class="muted">' +
+              esc(body) +
+              "</p><div>" +
+              btn(act, button, "", "ghost") +
+              "</div></div>",
+          );
+        }
+        rec(
+          "Find work",
+          "Review local bid notices, potential trade partners and early project signals in the Dec 18 research sample.",
+          "Explore projects",
+          "nav:Find work",
+          "blue",
+          "calendar-days",
+        );
+        const unpaid = billing().filter((j) => delta(j.invoice) > 0 && j.invoice.due < day());
+        if (unpaid.length)
+          rec(
+            money(unpaid.reduce((n, j) => n + delta(j.invoice), 0)) + " overdue",
+            "Review outstanding balances before contacting customers.",
+            "Open billing",
+            "nav:Billing:Overdue",
+            "coral",
+            "wallet",
+          );
+        rec(
+          "Palm Coast seawall work",
+          "Compare recent issued permits, competitor projects and a local marketing test.",
+          "View the evidence",
+          "nav:Market watch",
+          "blue",
+          "globe",
+        );
+        if (callbacks.length)
+          rec(
+            "Return missed calls",
+            callbacks.length +
+              " missed " +
+              (callbacks.length === 1 ? "call needs" : "calls need") +
+              " a response. Call back, then log the outcome.",
+            "Open callbacks",
+            "nav:Inbox:Callbacks",
+            "coral",
+            "phone",
+          );
+        if (waits.length)
+          rec(
+            "Reply to waiting leads",
+            waits.length +
+              " " +
+              (waits.length === 1 ? "inquiry is" : "inquiries are") +
+              " awaiting a reply. Start with the oldest conversation.",
+            "Open oldest",
+            "lead:" + ordered(waits).at(-1).id,
+            "blue",
+            "inbox",
+          );
+        if (quotes.length)
+          rec(
+            money(quotes.reduce((sum, l) => sum + l.amount, 0)) + " in open estimates",
+            quotes.length +
+              " awaiting a decision. " +
+              dueQuotes.length +
+              " due for follow-up now. Check the last reply before reaching out.",
+            "Review estimates",
+            "reviewQuotes",
+            "purple",
+            "file-text",
+          );
+        if (dueOther.length)
+          rec(
+            "Follow-ups due",
+            dueOther.length +
+              (dueOther.length === 1 ? " reminder needs" : " reminders need") +
+              " attention. Record the result or choose a new date.",
+            "View follow-ups",
+            "nav:Inbox:Follow-ups due",
+            "yellow",
+            "calendar-clock",
+          );
+        if (late.length)
+          rec(
+            "Check project dates",
+            late.length +
+              " current " +
+              (late.length === 1 ? "job is" : "jobs are") +
+              " on hold or past the scheduled date. Confirm a new date or close finished work.",
+            "Check jobs",
+            "checkDates",
+            "yellow",
+            "briefcase-business",
+          );
+        const adSources = sources.filter(
+          (s) =>
+            ["Google Ads", "Local Services Ads", "Facebook / Instagram"].includes(s) &&
+            data.leads.some((l) => l.source === s),
+        );
+        if (adSources.length) {
+          let ls = data.leads.filter((l) => adSources.includes(l.source)),
+            js = data.jobs.filter((j) => j.state !== "Canceled" && ls.some((l) => l.id === j.lead));
+          rec(
+            "Review marketing results",
+            ls.length +
+              " leads from Google Ads, Local Services or social media are linked to " +
+              js.length +
+              " jobs totaling " +
+              money(js.reduce((sum, j) => sum + j.amount, 0)) +
+              ". Check spend and job margins before changing a budget.",
+            "Compare sources",
+            "nav:Reports",
+            "green",
+            "chart-no-axes-combined",
+          );
+        }
+        return (
+          header(
+            "Opportunities",
+            "Suggestions from your records. Nothing is sent or changed automatically.",
+          ) +
+          '<div class="grid columns">' +
+          (cards.join("") ||
+            '<div class="card">' +
+              empty(
+                "No open opportunities",
+                "New follow-ups and project issues will appear here.",
+              ) +
+              "</div>") +
+          "</div>"
+        );
+      }
+
+      function reports() {
+        let booked = data.jobs.filter((j) => j.lead && j.state !== "Canceled"),
+          done = data.jobs.filter((j) => j.done),
+          sum = (xs) => money(xs.reduce((s, x) => s + x.amount, 0));
+        return (
+          header("Reports", "All time · Based on the leads and jobs you’ve recorded.") +
+          '<div class="card panel countline"><div><small>Total leads</small><b>' +
+          data.leads.length +
+          "</b></div><div><small>Open job value</small><b>" +
+          sum(current()) +
+          "</b></div><div><small>Completed value</small><b>" +
+          sum(done) +
+          '</b></div></div><div class="card gap">' +
+          cap("Leads by source") +
+          tbl(
+            ["Source", "Leads", "Jobs", "$Job value"],
+            sources
+              .map((s) => {
+                let ls = data.leads.filter((l) => l.source === s),
+                  js = booked.filter((j) => L(j.lead)?.source === s);
+                return !ls.length
+                  ? ""
+                  : tr("source:" + sources.indexOf(s), [
+                      s,
+                      String(ls.length),
+                      String(js.length),
+                      sum(js),
+                    ]);
+              })
+              .join(""),
+            "reporttable",
+          ) +
+          '<p class="small panel">Only jobs created from a lead count toward its source. Values reflect job prices, not payments collected.</p></div>'
+        );
+      }
+      function workspace() {
+        return (
+          header("Workspace", "Lad’s Coastal Construction") +
+          '<div class="stack"><section class="card panel stack"><h2>' +
+          (mode === "demo" ? "Demo data" : "Company records") +
+          "</h2><p>" +
+          (mode === "demo"
+            ? "Try the workflow with fictional customers. Refresh to reset. Never enter real customer details in demo mode."
+            : "Your private customer database. New records are saved online when you submit a form.") +
+          '</p><div class="action">' +
+          (embedded
+            ? btn("toggle", mode === "demo" ? "Company records" : "Explore demo data", "refresh-cw")
+            : "") +
+          (mode === "demo" ? btn("reset", "Reset samples", "", "ghost") : "") +
+          '</div></section><section class="card panel stack"><h2>Export your records</h2><p class="small">Includes customers, inquiry notes and job history from this workspace only.</p><div>' +
+          btn("export", "Download JSON", "file-down", "ghost") +
+          '</div></section><section class="card panel stack"><h2>How the inbox works</h2><p class="small">Website estimates load on opening company records. Refresh to check for new requests. Add other inquiries manually. Log a reply after contacting someone. A new incoming message moves a lead back to Unanswered. Call, email and text links open your device’s apps. No automatic messages are sent.</p></section></div>'
+        );
+      }
+
+      function close() {
+        md.close();
+        md.innerHTML = "";
+      }
+      function modal(title, s) {
+        md.innerHTML =
+          '<div class="cap split"><h2>' +
+          esc(title) +
+          "</h2>" +
+          btn("close", "", "x", "icon", "Close") +
+          '</div><div class="body">' +
+          s +
+          '<p hidden class="warn gap" id="err"></p></div>';
+        if (!md.open) md.showModal();
+        md.scrollTop = 0;
+      }
+      function toast(x) {
+        clearTimeout(timer);
+        $("#toast").textContent = x;
+        timer = setTimeout(() => ($("#toast").textContent = ""), 3500);
+      }
+      function choice(a, t, s, i) {
+        return btn(
+          a,
+          '<span class="fill"><b>' + t + "</b><small>" + s + "</small></span>",
+          i,
+          "row",
+        );
+      }
+      const list = (x) => '<div class="listbox opts">' + x + "</div>";
+      function field(label, key, v = "", type = "text", req = false) {
+        return (
+          "<label>" +
+          esc(label) +
+          '<input name="' +
+          key +
+          '" type="' +
+          type +
+          '" value="' +
+          esc(v) +
+          '" ' +
+          (req ? "required " : "") +
+          (type === "number" ? 'min="0" step="0.01" max="999999999"' : 'maxlength="180"') +
+          "></label>"
+        );
+      }
+      const opts = (label, k, xs, v, attr = "") =>
+        "<label>" +
+        label +
+        '<select name="' +
+        k +
+        '" ' +
+        attr +
+        ">" +
+        xs
+          .map((x) => {
+            let [a, b] = Array.isArray(x) ? x : [x, x];
+            return (
+              '<option value="' +
+              esc(a) +
+              '" ' +
+              (a === v ? "selected" : "") +
+              ">" +
+              esc(b) +
+              "</option>"
+            );
+          })
+          .join("") +
+        "</select></label>";
+      const area = (label, key, v = "", req = false) =>
+        "<label>" +
+        label +
+        '<textarea maxlength="3500" name="' +
+        key +
+        '" ' +
+        (req ? "required" : "") +
+        ">" +
+        esc(v) +
+        "</textarea></label>";
+      const duo = (s, t) => '<div class="duo">' + s + t + "</div>";
+      function form(title, body, save, submit = "Save") {
+        modal(
+          title,
+          '<form id="edit" class="stack">' +
+            (mode === "demo"
+              ? '<div class="warn">Demo data · <button type="button" data-a="toggle">Open workspace</button> · Fictional customers only.</div>'
+              : "") +
+            body +
+            '<div class="action gap"><button class="btn" type="submit">' +
+            submit +
+            "</button>" +
+            btn("close", "Cancel", "", "ghost") +
+            "</div></form>",
+        );
+        $("#edit").onsubmit = async (e) => {
+          e.preventDefault();
+          if (saving) return;
+          let f = e.target,
+            o = Object.fromEntries([...new FormData(f)].map(([k, v]) => [k, v.trim()]));
+          let sub = f.querySelector('[type="submit"]');
+          sub.disabled = true;
+          saving = true;
+          try {
+            for (const x of f.querySelectorAll("[required]"))
+              if (!x.value.trim()) throw Error("Please fill in the required fields.");
+            await save(o);
+          } catch (error) {
+            if ($("#err")) {
+              $("#err").textContent = error.message;
+              $("#err").hidden = false;
+              $("#err").scrollIntoView({ block: "nearest" });
+            } else toast(error.message);
+          } finally {
+            saving = false;
+            sub.disabled = false;
+          }
+        };
+      }
+      const cfields = (c = {}) =>
+        field("Customer name *", "name", c.name, "text", true) +
+        field("Business", "org", c.org) +
+        duo(field("Phone", "phone", c.phone, "tel"), field("Email", "email", c.email, "email")) +
+        field("Address or service area", "address", c.address) +
+        area("Customer notes", "notes", c.notes);
+      function picker(id) {
+        if (id)
+          return '<div class="box"><b>' + esc(C(id).name) + "</b> · " + esc(C(id).org) + "</div>";
+        return (
+          opts(
+            "Customer",
+            "customer",
+            [
+              ["", "+ Create new customer"],
+              ...data.customers
+                .slice()
+                .sort((a, b) => a.name.localeCompare(b.name))
+                .map((c) => [c.id, c.name + (c.org ? " · " + c.org : "")]),
+            ],
+            "",
+            'id="pick"',
+          ) +
+          '<div class="stack" id="newc">' +
+          cfields() +
+          "</div>"
+        );
+      }
+      function toggleCustomer() {
+        if ($("#pick"))
+          $("#pick").onchange = () => {
+            $("#newc").hidden = !!$("#pick").value;
+            $("#newc")
+              .querySelectorAll("input,textarea")
+              .forEach((f) => (f.disabled = !!$("#pick").value));
+          };
+      }
+      function newCustomer(o, old) {
+        const { name, org, phone, email, address, notes } = o;
+        if (!name) throw Error("Enter the customer’s name.");
+        const existing = data.customers.find(
+          (c) =>
+            c.id !== old?.id &&
+            ((email && c.email.toLowerCase() === email.toLowerCase()) ||
+              (phone &&
+                phone.replace(/\D/g, "").length >= 7 &&
+                phone.replace(/\D/g, "") === c.phone.replace(/\D/g, ""))),
+        );
+        if (existing)
+          throw Error(
+            "That phone or email belongs to " + existing.name + ". Use their existing profile.",
+          );
+        return {
+          ...(old || { ts: now(), id: uid(), events: [] }),
+          name,
+          org,
+          phone,
+          email,
+          address,
+          notes,
+        };
+      }
+      async function save(changes, message, next = "") {
+        const newData = structuredClone(data);
+        for (const [table, rec] of changes) {
+          const idx = newData[table].findIndex((x) => x.id === rec.id);
+          if (idx < 0) newData[table].push(rec);
+          else newData[table][idx] = rec;
+        }
+        if (mode === "demo") {
+          storeDemo(newData);
+        } else {
+          const result = await sync(newData);
+          if (result.conflict || !result.rev)
+            throw Error("Newer records exist. Refresh company records before editing.");
+          newData.rev = result.rev;
+        }
+        data = newData;
+        close();
+        render();
+        toast(message);
+        if (next) {
+          saving = false;
+          act(next);
+        }
+      }
+      function editCustomer(id) {
+        let c = C(id);
+        form(c ? "Edit customer" : "New customer", cfields(c), (o) => {
+          const rec = newCustomer(o, c);
+          return save([["customers", rec]], "Customer saved", "customer:" + rec.id);
+        });
+      }
+      function editLead(id, customer, missed = false) {
+        const l = L(id),
+          cid = l?.customer || customer;
+        form(
+          l ? "Edit lead" : missed ? "Log missed call" : "New lead",
+          picker(cid) +
+            field(
+              "Service or project *",
+              "title",
+              l?.title || (missed ? "Callback request" : ""),
+              "text",
+              true,
+            ) +
+            duo(
+              opts(
+                "Channel",
+                "channel",
+                channels,
+                l?.channel || (missed ? "Phone" : "Website form"),
+              ),
+              opts(
+                "Original source",
+                "source",
+                sources,
+                l?.source || (missed ? "Unknown" : "Website"),
+              ),
+            ) +
+            (l
+              ? opts(
+                  "Lead stage",
+                  "stage",
+                  l.stage === "Booked" ? ["Booked"] : stage.filter((x) => x !== "Booked"),
+                  l.stage,
+                )
+              : area(
+                  "Incoming message or request *",
+                  "request",
+                  missed ? "Missed call · Return the call today." : "",
+                  true,
+                )) +
+            duo(
+              field("Estimate ($)", "amount", l?.amount, "number"),
+              field("Follow-up date", "due", l?.due || (missed ? day() : ""), "date"),
+            ),
+          (o) => {
+            const changes = [];
+            let client = cid || o.customer;
+            if (!client) {
+              const c = newCustomer(o);
+              changes.push(["customers", c]);
+              client = c.id;
+            }
+            const rec = {
+              ...(l || {
+                id: uid(),
+                missed,
+                customer: client,
+                stage: "New",
+                waiting: true,
+                events: [event("Incoming", o.request)],
+                ts: now(),
+              }),
+              title: o.title,
+              channel: o.channel,
+              source: o.source,
+              amount: Number(o.amount),
+              due: o.due,
+              updated: now(),
+            };
+            if (rec.paused) rec.due = "";
+            if (l && l.stage !== o.stage) {
+              rec.stage = o.stage;
+              rec.events = [...l.events, event("Stage changed", o.stage)];
+              if (o.stage === "Lost") {
+                rec.waiting = false;
+                rec.due = "";
+              }
+            }
+            return save([...changes, ["leads", rec]], "Lead saved", "lead:" + rec.id);
+          },
+          l ? "Save changes" : "Save lead",
+        );
+        toggleCustomer();
+      }
+      function editJob(id, customer, lead, date) {
+        const j = J(id),
+          l = L(lead),
+          cid = j?.customer || l?.customer || customer;
+        form(
+          j ? "Edit job" : l ? "Book a job" : "New job",
+          picker(cid) +
+            field("Job name *", "title", j?.title || l?.title, "text", true) +
+            duo(
+              opts("Status", "state", states, j?.state),
+              field("Job value ($)", "amount", j?.amount ?? l?.amount, "number"),
+            ) +
+            duo(
+              field("Scheduled date *", "date", j?.date || date || day(), "date", true),
+              field("Time", "time", j?.time, "time"),
+            ) +
+            '<div id="finished">' +
+            field("Completion date", "done", j?.done || day(), "date") +
+            "</div>" +
+            duo(
+              field("Site address", "property", j?.property || C(cid)?.address),
+              field("Assigned crew", "crew", j?.crew),
+            ) +
+            opts(
+              "Permit status",
+              "permit",
+              [
+                "To confirm",
+                "Not required",
+                "Preparing",
+                "Awaiting permit",
+                "Issued",
+                "Final inspection",
+                "Closed",
+              ],
+              j?.permit,
+            ) +
+            area("Internal job details", "details", j?.details),
+          (o) => {
+            const changes = [];
+            let client = cid || o.customer;
+            if (!client) {
+              const c = newCustomer(o);
+              changes.push(["customers", c]);
+              client = c.id;
+            }
+            let done = o.state === "Completed" ? o.done || day() : "";
+            if (done > day()) throw Error("Completion date cannot be in the future.");
+            const rec = {
+              ...(j || { id: uid(), customer: client, lead: lead || "", ts: now() }),
+              title: o.title,
+              amount: Number(o.amount),
+              state: o.state,
+              date: o.date,
+              time: o.time,
+              details: o.details,
+              property: o.property,
+              crew: o.crew,
+              permit: o.permit,
+              done,
+              events: [
+                ...(j?.events || []),
+                event(
+                  j ? (j.state === o.state ? "Updated" : o.state) : "Job created",
+                  o.title + " · " + o.state,
+                ),
+              ],
+            };
+            if (l)
+              changes.push([
+                "leads",
+                {
+                  ...l,
+                  stage: "Booked",
+                  waiting: false,
+                  due: "",
+                  updated: now(),
+                  events: [...l.events, event("Job booked", o.title)],
+                },
+              ]);
+            return save(
+              [...changes, ["jobs", rec]],
+              l ? "Lead booked" : "Job saved",
+              "job:" + rec.id,
+            );
+          },
+          l ? "Confirm booking" : "Save job",
+        );
+        toggleCustomer();
+        let status = $("select[name=state]");
+        status.onchange = () => ($("#finished").hidden = status.value !== "Completed");
+        status.onchange();
+      }
+      function timeline(xs) {
+        return (
+          '<div class="history">' +
+          [...xs]
+            .sort((a, b) => b.ts - a.ts)
+            .map(
+              (e) =>
+                '<div class="event"><b>' +
+                esc(e.type) +
+                '</b><small class="sub">' +
+                new Date(e.ts).toLocaleString("en-US", {
+                  month: "short",
+                  day: "numeric",
+                  year: "numeric",
+                  hour: "numeric",
+                  minute: "2-digit",
+                }) +
+                "</small><p>" +
+                esc(e.text) +
+                "</p></div>",
+            )
+            .join("") +
+          "</div>"
+        );
+      }
+      function contact(c) {
+        return (
+          '<div class="action">' +
+          [
+            ["Call", "tel:", c.phone, "phone"],
+            ["Text", "sms:", c.phone, "message-square-text"],
+            ["Email", "mailto:", c.email, "mail"],
+          ]
+            .map(([s, p, v, i]) =>
+              v
+                ? mode === "demo"
+                  ? btn("simulate:" + s, s, i, "ghost")
+                  : '<a class="ghost" href="' +
+                    p +
+                    (p === "mailto:" ? encodeURIComponent(v) : v.replace(/[^0-9+]/g, "")) +
+                    '">' +
+                    svg(i) +
+                    s +
+                    "</a>"
+                : "",
+            )
+            .join("") +
+          "</div>"
+        );
+      }
+      const person = (c) =>
+        '<button class="horizontal" data-a="customer:' +
+        c.id +
+        '">' +
+        ava(c) +
+        "<span>" +
+        esc(c.name) +
+        '<small class="sub">' +
+        esc(c.org) +
+        "</small></span></button>";
+      function customer(id) {
+        const c = C(id),
+          js = data.jobs.filter((j) => j.customer === id),
+          past = js.filter((j) => j.done).sort((a, b) => b.done.localeCompare(a.done)),
+          ls = ordered(data.leads.filter((l) => l.customer === id));
+        const jobList = (s, xs) =>
+          "<div><h3>" +
+          s +
+          " (" +
+          xs.length +
+          ")</h3>" +
+          (xs.length
+            ? '<div class="listbox sub">' +
+              xs
+                .map(
+                  (j) =>
+                    '<button class="row" data-a="job:' +
+                    j.id +
+                    '"><span class="fill"><b>' +
+                    esc(j.title) +
+                    "</b><small>" +
+                    fmt(j.done || j.date) +
+                    " · " +
+                    money(j.amount) +
+                    "</small></span>" +
+                    tag(j.state, shade(j.state)) +
+                    "</button>",
+                )
+                .join("") +
+              "</div>"
+            : "<small>No " + s.toLowerCase() + "</small>") +
+          "</div>";
+        modal(
+          "Customer profile",
+          '<div class="stack"><div class="split">' +
+            person(c) +
+            btn("editCustomer:" + id, "Edit", "pencil", "link") +
+            '</div><div class="small">' +
+            [c.phone, c.email, c.address].filter(Boolean).map(esc).join("<br>") +
+            "</div>" +
+            contact(c) +
+            '<div class="box"><small>Completed job value</small><h2>' +
+            money(past.reduce((s, j) => s + j.amount, 0)) +
+            "</h2>" +
+            (c.notes ? '<p class="sub">' + esc(c.notes) + "</p>" : "") +
+            '</div><div class="action">' +
+            btn("addJob:" + id, "New job", "plus") +
+            btn("addLead:" + id, "New lead", "plus", "ghost") +
+            btn("note:customer:" + id, "Add note", "sticky-note", "link") +
+            "</div>" +
+            jobList("Current jobs", jobsort(js.filter(active))) +
+            jobList("Past jobs", past) +
+            (js.some((j) => j.state === "Canceled")
+              ? jobList(
+                  "Canceled jobs",
+                  js.filter((j) => j.state === "Canceled"),
+                )
+              : "") +
+            "<h3>Inquiries (" +
+            ls.length +
+            ")</h3>" +
+            (ls.length ? list(ls.map((l) => leadrow(l)).join("")) : "") +
+            (c.events.length ? timeline(c.events) : "") +
+            "</div>",
+        );
+      }
+      function inTwoDays() {
+        let n = 0,
+          b = 0;
+        while (b < 2) {
+          n++;
+          let weekday = new Date(day(n) + "T12:00").getDay();
+          if (weekday !== 6 && weekday !== 0) b++;
+        }
+        return day(n);
+      }
+      function quote(id) {
+        const l = L(id);
+        form(
+          "Record sent estimate",
+          '<div class="note">Log the estimate you already sent. A reminder will appear in Follow-ups due in two business days, or on your selected date. No message is sent.</div>' +
+            duo(
+              field("Estimate ($) *", "amount", l.amount, "number", true),
+              field("Check back on *", "due", inTwoDays(), "date", true),
+            ),
+          (o) =>
+            save(
+              [
+                [
+                  "leads",
+                  {
+                    ...l,
+                    amount: Number(o.amount),
+                    stage: "Quoted",
+                    missed: false,
+                    waiting: false,
+                    updated: now(),
+                    due: o.due,
+                    events: [
+                      ...l.events,
+                      event("Estimate sent", money(o.amount) + " · Follow up " + fmt(o.due)),
+                    ],
+                  },
+                ],
+              ],
+              "Follow-up scheduled",
+              "lead:" + id,
+            ),
+          "Schedule follow-up",
+        );
+      }
+      function pauseReminder(id) {
+        const l = L(id),
+          paused = !l.paused;
+        form(
+          paused ? "Stop follow-ups" : "Allow follow-ups",
+          paused
+            ? "Clear this lead’s reminder and record the contact preference."
+            : "Only resume if the customer has agreed. This will not restore old reminders.",
+          () =>
+            save(
+              [
+                [
+                  "leads",
+                  {
+                    ...l,
+                    paused,
+                    due: "",
+                    events: [
+                      ...l.events,
+                      event(
+                        "Contact preference",
+                        paused ? "Follow-ups stopped" : "Follow-ups allowed",
+                      ),
+                    ],
+                  },
+                ],
+              ],
+              "Preference recorded",
+              "lead:" + id,
+            ),
+          "Confirm",
+        );
+      }
+      function lead(id) {
+        const l = L(id),
+          c = C(l.customer),
+          j = data.jobs.find((x) => x.lead === id);
+        modal(
+          "Lead details",
+          '<div class="stack"><div class="split">' +
+            person(c) +
+            btn("editLead:" + id, "Edit", "pencil", "link") +
+            '</div><div><h2 class="detailname">' +
+            esc(l.title) +
+            '</h2><div class="action sub">' +
+            tag(l.stage, shade(l.stage)) +
+            (l.waiting ? tag("Unanswered", "coral") : "") +
+            "<small>" +
+            esc(l.channel) +
+            " · " +
+            esc(l.source) +
+            "</small></div></div>" +
+            (l.paused ? '<div class="warn">Follow-ups stopped for this lead.</div>' : contact(c)) +
+            (l.missed && l.waiting
+              ? '<div class="warn">Callback needed · Log your response after you’ve called back.</div>'
+              : "") +
+            (l.stage === "Quoted" && l.due && !l.paused
+              ? '<div class="note"><b>Suggested follow-up · ' +
+                fmt(l.due) +
+                "</b><br>Hi " +
+                esc(c.name.split(" ")[0]) +
+                ", did you have any questions about the estimate for " +
+                esc(l.title) +
+                "?</div>"
+              : "") +
+            '<div class="box split"><div>Estimate <b>' +
+            money(l.amount) +
+            '</b><small class="sub ' +
+            (due(l) ? "red" : "") +
+            '">Follow-up · ' +
+            (l.due ? fmt(l.due) : "None") +
+            "</small></div>" +
+            btn("editLead:" + id, "Update", "", "link") +
+            '</div><div class="action">' +
+            btn(
+              l.amount ? "document:" + id + ":lead" : "scope:" + id,
+              l.amount ? "View estimate" : "Prepare estimate",
+              "file-text",
+              "ghost",
+            ) +
+            btn("reply:" + id, "Log reply", "circle-check") +
+            (leadOpen(l) && !l.paused
+              ? btn("quote:" + id, "Estimate sent", "file-text", "ghost")
+              : "") +
+            (j
+              ? btn("job:" + j.id, "Open job", "briefcase-business", "ghost")
+              : btn("book:" + id, "Book job", "calendar-check-2", "ghost")) +
+            '</div><div class="action">' +
+            btn("incoming:" + id, "Log incoming", "inbox", "link") +
+            btn("note:lead:" + id, "Add note", "sticky-note", "link") +
+            btn("pause:" + id, l.paused ? "Allow follow-ups" : "Stop follow-ups", "", "link") +
+            "</div><h3>Activity</h3>" +
+            timeline(l.events) +
+            "</div>",
+        );
+      }
+      function job(id) {
+        let j = J(id);
+        modal(
+          "Job details",
+          '<div class="stack"><div class="split">' +
+            person(C(j.customer)) +
+            btn("editJob:" + id, "Edit", "pencil", "link") +
+            '</div><h2 class="detailname">' +
+            esc(j.title) +
+            '</h2><div class="split">' +
+            tag(j.state, shade(j.state)) +
+            "<h2>" +
+            money(j.amount) +
+            '</h2></div><div class="box">' +
+            fmt(j.date, true) +
+            " · " +
+            clock(j.time) +
+            (j.done ? '<small class="sub">Completed ' + fmt(j.done) + "</small>" : "") +
+            (j.details
+              ? '<p style="white-space:pre-line" class="gap">' + esc(j.details) + "</p>"
+              : "") +
+            "</div>" +
+            extraJob(j) +
+            '<div class="action">' +
+            (active(j)
+              ? (j.state !== "In progress"
+                  ? btn(
+                      "progress:" + id,
+                      j.state === "On hold" ? "Resume" : "Start job",
+                      "play",
+                      "ghost",
+                    )
+                  : btn("hold:" + id, "Put on hold", "pause", "ghost")) +
+                btn("complete:" + id, "Complete job", "circle-check")
+              : btn("progress:" + id, "Reopen job", "undo-2", "ghost")) +
+            btn("note:job:" + id, "Add note", "sticky-note", "link") +
+            "</div>" +
+            (j.lead
+              ? btn(
+                  "lead:" + j.lead,
+                  "View original lead · " + esc(L(j.lead).source),
+                  "link-2",
+                  "link",
+                )
+              : "") +
+            "<h3>Job history</h3>" +
+            timeline(j.events) +
+            "</div>",
+        );
+      }
+      function log(kind, type, id) {
+        const record = { lead: L, job: J, customer: C }[type](id),
+          reply = kind === "reply",
+          incoming = kind === "incoming";
+        const title = reply ? "Log a reply" : incoming ? "Log incoming message" : "Add note";
+        form(
+          title,
+          (reply
+            ? '<p class="note">Record a reply you already made. This does not send a message.</p>'
+            : "") +
+            (reply || incoming
+              ? opts(
+                  "Channel",
+                  "channel",
+                  channels,
+                  record.channel === "Website form" && reply ? "Phone" : record.channel,
+                )
+              : "") +
+            area(
+              reply ? "What did you tell them?" : incoming ? "What did they say?" : "Note *",
+              "text",
+              "",
+              !reply,
+            ) +
+            (reply ? field("Next follow-up (optional)", "due", "", "date") : ""),
+          (o) => {
+            const rec = {
+              ...record,
+              events: [
+                ...record.events,
+                event(
+                  reply ? "Reply logged · " + o.channel : incoming ? "Incoming" : "Note",
+                  o.text || (reply ? "Responded by " + o.channel : ""),
+                ),
+              ],
+            };
+            if (reply || incoming) {
+              rec.waiting = incoming;
+              rec.updated = now();
+              rec.missed = false;
+              rec.due = "";
+              if (reply) {
+                if (rec.stage === "New") rec.stage = "Contacted";
+                rec.due = leadOpen(rec) && !rec.paused ? o.due : "";
+              } else {
+                rec.channel = o.channel;
+                if (rec.stage === "Lost") rec.stage = "New";
+              }
+            }
+            return save(
+              [[type + "s", rec]],
+              reply ? "Reply recorded" : incoming ? "Back in the reply queue" : "Note saved",
+              type + ":" + id,
+            );
+          },
+          title,
+        );
+      }
+
+      function search() {
+        modal(
+          "Search your workspace",
+          '<input id="term" type="search" placeholder="Name, phone, company or project" aria-label="Search records"><div class="gap" id="hits"></div>',
+        );
+        const input = $("#term");
+        input.oninput = () => {
+          let q = input.value.toLowerCase().trim();
+          let arr = [];
+          for (const c of data.customers)
+            if (matches(c, q))
+              arr.push(
+                choice(
+                  "customer:" + c.id,
+                  esc(c.name),
+                  "Customer · " + esc(c.org || c.phone),
+                  "users-round",
+                ),
+              );
+          for (const j of [...data.leads, ...data.jobs])
+            if (matches(C(j.customer), q) || j.title.toLowerCase().includes(q))
+              arr.push(
+                choice(
+                  (j.stage ? "lead:" : "job:") + j.id,
+                  esc(j.title),
+                  (j.stage ? "Lead" : "Job") +
+                    " · " +
+                    esc(C(j.customer).name) +
+                    " · " +
+                    esc(j.state || j.stage),
+                  j.stage ? "inbox" : "briefcase-business",
+                ),
+              );
+          $("#hits").innerHTML = arr.length ? list(arr.join("")) : empty("No results");
+        };
+        input.oninput();
+        input.focus();
+      }
+      function nav(n, f) {
+        close();
+        view = n;
+        filter = f || (n === "Jobs" ? "Current" : "All");
+        selectedDay = day();
+        listQuery = "";
+        document.body.classList.remove("navopen");
+        render();
+        window.scrollTo(0, 0);
+        $(".tabs .sel")?.scrollIntoView({ block: "nearest", inline: "center" });
+      }
+      async function act(a) {
+        if (!a || saving) return;
+        const [op, id, extra] = a.split(":");
+        switch (op) {
+          case "pickInvoice":
+            return modal(
+              "Choose a job",
+              list(
+                data.jobs
+                  .filter((j) => !j.invoice && j.state !== "Canceled")
+                  .map((j) =>
+                    choice(
+                      "invoice:" + j.id,
+                      esc(j.title),
+                      esc(C(j.customer).name),
+                      "briefcase-business",
+                    ),
+                  )
+                  .join("") ||
+                  empty("No unbilled jobs", btn("addJob", "Create job", "plus", "link")),
+              ),
+            );
+          case "document":
+            return documentView(id, extra);
+          case "payment":
+            return payment(id);
+          case "invoice":
+            return invoice(id);
+          case "scope":
+            return scope(id);
+          case "review":
+            return review(id);
+          case "intro":
+            introStage = Number(id);
+            return showIntro();
+          case "work":
+            return workInfo(id, extra);
+          case "sweep":
+            return replay(Number(id));
+          case "territory":
+            return territory();
+          case "pinWork": {
+            const n = notices.find((x) => x.id === id);
+            if (!n?.links) return;
+            if (shortlisted.has(id)) shortlisted.delete(id);
+            else if (!pastNotice(n)) shortlisted.add(id);
+            close();
+            render();
+            toast(shortlisted.has(id) ? "Shortlisted until reload" : "Removed from shortlist");
+            return;
+          }
+          case "permits":
+            return permitList();
+          case "print":
+            return window.print();
+          case "leave":
+            return window.parent.closeCoastalDesk();
+          case "nav":
+            return nav(id, extra);
+          case "menu":
+            document.body.classList.toggle("navopen");
+            break;
+          case "today":
+            selectedDay = day();
+            render();
+            break;
+          case "search":
+            return search();
+          case "tab":
+            filter = id;
+            render();
+            $(".tabs .sel")?.scrollIntoView({ block: "nearest", inline: "center" });
+            break;
+          case "close":
+            close();
+            break;
+          case "new":
+            return modal(
+              "New record",
+              list(
+                choice(
+                  "addLead",
+                  "New lead",
+                  "Record a call, message or website request",
+                  "inbox",
+                ) +
+                  choice("missed", "Missed call", "Set a callback reminder for today", "phone") +
+                  choice(
+                    "addJob",
+                    "New job",
+                    "Schedule work for a new or existing customer",
+                    "briefcase-business",
+                  ) +
+                  choice(
+                    "addCustomer",
+                    "New customer",
+                    "Save a contact without creating a job",
+                    "user-round-plus",
+                  ),
+              ),
+            );
+          case "lead":
+            return lead(id);
+          case "customer":
+            return customer(id);
+          case "job":
+            return job(id);
+          case "editLead":
+            return editLead(id);
+          case "missed":
+            return editLead("", id, true);
+          case "addLead":
+            return editLead("", id);
+          case "editCustomer":
+            return editCustomer(id);
+          case "addCustomer":
+            return editCustomer();
+          case "addJob":
+            return editJob("", id, "", extra);
+          case "editJob":
+            return editJob(id);
+          case "book":
+            return editJob("", "", id);
+          case "note":
+            return log("note", id, extra);
+          case "quote":
+            return quote(id);
+          case "pause":
+            return pauseReminder(id);
+          case "reply":
+          case "incoming":
+            return log(op, "lead", id);
+          case "progress":
+          case "hold":
+          case "complete": {
+            const j = J(id),
+              next = { progress: "In progress", hold: "On hold", complete: "Completed" }[op];
+            const setState = (o = {}) =>
+              save(
+                [
+                  [
+                    "jobs",
+                    {
+                      ...j,
+                      state: next,
+                      done: next === "Completed" ? day() : "",
+                      events: [...j.events, event(next, o.text || j.title)],
+                    },
+                  ],
+                ],
+                "Job updated",
+                "job:" + id,
+              );
+            if (op === "complete")
+              return form(
+                "Complete job",
+                "<p>" +
+                  esc(j.title) +
+                  " will move to " +
+                  esc(C(j.customer).name) +
+                  "’s past jobs. No customer notifications will be sent.</p>" +
+                  area("Completion notes", "text"),
+                setState,
+                "Mark completed",
+              );
+            saving = true;
+            try {
+              await setState();
+            } catch (e) {
+              modal("Unable to save", esc(e.message));
+            } finally {
+              saving = false;
+            }
+            break;
+          }
+          case "simulate":
+            return modal(
+              id + " · Demo data",
+              "<p>Contact actions are disabled for the fictional records. In Company records, this opens the appropriate app on your device.</p>",
+            );
+          case "reviewQuotes":
+            return modal(
+              "Open estimates",
+              list(
+                ordered(data.leads.filter((l) => l.stage === "Quoted" && !l.waiting && !l.paused))
+                  .sort((a, b) => Number(!!due(b)) - Number(!!due(a)))
+                  .map((l) => leadrow(l))
+                  .join(""),
+              ),
+            );
+          case "checkDates":
+            return modal(
+              "Check project dates",
+              list(
+                current()
+                  .filter((j) => j.date < day() || j.state === "On hold")
+                  .map((j) =>
+                    choice(
+                      "job:" + j.id,
+                      esc(j.title),
+                      esc(C(j.customer).name) + " · " + fmt(j.date),
+                      "briefcase-business",
+                    ),
+                  )
+                  .join(""),
+              ),
+            );
+          case "source":
+            return modal(
+              sources[Number(id)],
+              list(
+                data.leads
+                  .filter((l) => l.source === sources[Number(id)])
+                  .map((l) => leadrow(l))
+                  .join(""),
+              ),
+            );
+          case "switch":
+            if (!embedded) return nav("Workspace");
+            return modal(
+              "Choose workspace",
+              list(
+                choice(
+                  "use:demo",
+                  "Demo data",
+                  "Practice with fictional customers and jobs",
+                  "files",
+                ) +
+                  choice(
+                    "use:live",
+                    "Open / refresh company records",
+                    "Keep your own contacts, leads and jobs here",
+                    "cloud-check",
+                  ),
+              ),
+            );
+          case "toggle":
+          case "use":
+            if (!embedded) return nav("Workspace");
+            return openWorkspace(id || (mode === "demo" ? "live" : "demo"));
+          case "reset":
+            return form(
+              "Reset sample records",
+              "Only the fictional examples and changes to those examples will be reset.",
+              () => {
+                data = seed();
+                storeDemo(data);
+                nav("Overview");
+              },
+              "Reset samples",
+            );
+          case "export": {
+            let url = URL.createObjectURL(
+                new Blob([JSON.stringify(data, null, 2)], { type: "application/json" }),
+              ),
+              link = document.createElement("a");
+            link.href = url;
+            link.download = "Lads-Coastal-" + mode + "-" + day() + ".json";
+            link.click();
+            setTimeout(() => URL.revokeObjectURL(url), 5000);
+            break;
+          }
+        }
+      }
+      document.addEventListener("click", (e) => {
+        const k = e.target.closest("[data-a]");
+        if (k) act(k.dataset.a);
+      });
+      document.addEventListener("keydown", (e) => {
+        if (e.key === "Escape" && saving) {
+          e.preventDefault();
+          return;
+        }
+        if (e.key === "Escape") document.body.classList.remove("navopen");
+        if (e.key === "/" && !md.open && !e.target.matches("input,textarea,select")) {
+          e.preventDefault();
+          search();
+        }
+        if (e.target.matches("tr[data-a]") && (e.key === "Enter" || e.key === " ")) {
+          e.preventDefault();
+          act(e.target.dataset.a);
+        }
+      });
+      const billing = () => data.jobs.filter((j) => j.invoice);
+      const delta = (i) => Math.round((i.total - i.paid) * 100) / 100;
+      function ledger() {
+        const estimates = data.leads.filter((l) => l.stage === "Quoted");
+        const sums = [
+          estimates.reduce((a, l) => a + l.amount, 0),
+          current().reduce((a, j) => a + j.amount, 0),
+          billing().reduce((a, j) => a + delta(j.invoice), 0),
+        ];
+        return (
+          '<div class="ledger">' +
+          ["Open estimates", "Active job value", "Unpaid invoices"]
+            .map((t, i) =>
+              btn(
+                ["nav:Inbox:Quoted", "nav:Jobs:Current", "nav:Billing"][i],
+                "<small>" + t + "</small><strong>" + money(sums[i]) + "</strong>",
+                "",
+                "",
+              ),
+            )
+            .join("") +
+          "</div>"
+        );
+      }
+      function invoices() {
+        const all = billing().sort((a, b) => a.invoice.due.localeCompare(b.invoice.due)),
+          opts = {
+            All: all,
+            Outstanding: all.filter((j) => delta(j.invoice) > 0),
+            Overdue: all.filter((j) => delta(j.invoice) > 0 && j.invoice.due < day()),
+            Paid: all.filter((j) => !delta(j.invoice)),
+          };
+        return (
+          header(
+            "Billing",
+            "Track invoices, partial payments and balances. Payments are recorded manually.",
+            btn("pickInvoice", "Create invoice", "plus"),
+          ) +
+          ledger() +
+          tabs(opts) +
+          '<section class="card">' +
+          (opts[filter]
+            .map((j) => {
+              const i = j.invoice,
+                b = delta(i);
+              return (
+                '<div class="billrow"><button class="fill" style="display:block" data-a="job:' +
+                j.id +
+                '"><b>' +
+                esc(i.number) +
+                " · " +
+                esc(C(j.customer).name) +
+                "</b><small>" +
+                esc(j.title) +
+                " · Due " +
+                fmt(i.due) +
+                "</small></button>" +
+                tag(
+                  !b ? "Paid" : i.due < day() ? "Overdue" : i.paid ? "Partial" : "Unpaid",
+                  !b ? "green" : i.due < day() ? "coral" : "yellow",
+                ) +
+                "<div><b>" +
+                money(b) +
+                "</b><small>of " +
+                money(i.total) +
+                "</small></div>" +
+                btn("document:" + j.id, "View", "file-text", "ghost") +
+                (b ? btn("payment:" + j.id, "Log payment", "", "link") : "") +
+                "</div>"
+              );
+            })
+            .join("") || empty("No invoices in this view")) +
+          "</section>"
+        );
+      }
+      function invoice(id) {
+        const j = J(id),
+          i = j.invoice;
+        form(
+          i ? "Edit invoice" : "Create invoice",
+          person(C(j.customer)) +
+            field(
+              "Invoice number *",
+              "number",
+              i?.number || "LC-" + day().replaceAll("-", "") + "-" + (billing().length + 1),
+              "text",
+              true,
+            ) +
+            duo(
+              field("Issued *", "issued", i?.issued || day(), "date", true),
+              field("Due *", "due", i?.due || day(14), "date", true),
+            ) +
+            area("Customer-facing description *", "description", i?.description || j.title, true) +
+            field("Invoice total ($) *", "total", i?.total ?? j.amount, "number", true) +
+            "<small>One invoice per job. Only the description appears on the invoice. No email or payment is sent.</small>",
+          (o) => {
+            if (o.due < o.issued || +o.total <= 0 || +o.total < (i?.paid || 0))
+              throw Error("Check the dates, total and payments already recorded.");
+            if (
+              billing().some(
+                (b) => b.id !== id && b.invoice.number.toLowerCase() === o.number.toLowerCase(),
+              )
+            )
+              throw Error("Invoice number already exists.");
+            return save(
+              [
+                [
+                  "jobs",
+                  {
+                    ...j,
+                    invoice: { ...o, total: +o.total, paid: i?.paid || 0 },
+                    events: [
+                      ...j.events,
+                      event(
+                        i ? "Invoice updated" : "Invoice created",
+                        o.number + " · " + money(o.total),
+                      ),
+                    ],
+                  },
+                ],
+              ],
+              "Invoice saved",
+              "document:" + id,
+            );
+          },
+          "Save invoice",
+        );
+      }
+      function payment(id) {
+        const j = J(id),
+          i = j.invoice;
+        form(
+          "Record payment",
+          "<b>" +
+            esc(i.number) +
+            " · " +
+            money(delta(i)) +
+            " due</b><small>Log money already received. This will not charge a card. Never enter card or account details.</small>" +
+            field("Amount received ($) *", "amount", delta(i), "number", true) +
+            field("Received on *", "date", day(), "date", true) +
+            opts("Method", "method", ["Check", "Cash", "Card", "Bank transfer", "Other"]),
+          (o) => {
+            if (+o.amount <= 0 || +o.amount > delta(i) || o.date > day())
+              throw Error("Enter a received payment up to the balance due.");
+            const paid = Math.round((i.paid + Number(o.amount)) * 100) / 100;
+            return save(
+              [
+                [
+                  "jobs",
+                  {
+                    ...j,
+                    invoice: { ...i, paid },
+                    events: [
+                      ...j.events,
+                      event(
+                        "Payment recorded",
+                        money(o.amount) + " · " + o.method + " · " + fmt(o.date),
+                      ),
+                    ],
+                  },
+                ],
+              ],
+              "Payment recorded",
+              "document:" + id,
+            );
+          },
+          "Record payment",
+        );
+      }
+      function documentView(id, kind) {
+        const quote = kind === "lead",
+          r = quote ? L(id) : J(id),
+          c = C(r.customer),
+          i = r.invoice;
+        const title = quote ? "Estimate" : "Invoice " + i.number;
+        modal(
+          title,
+          '<div class="paper"><h2>Lad’s Coastal Construction</h2>Flagler Beach, FL · (386) 793-4342<hr><h3>' +
+            (mode === "demo" ? "SAMPLE · " : "") +
+            esc(title) +
+            "</h3>" +
+            esc(c.name) +
+            "\n" +
+            esc(c.org || c.address) +
+            "\n" +
+            (quote
+              ? "Prepared " + fmt(day())
+              : "Issued " + fmt(i.issued) + " · Due " + fmt(i.due)) +
+            "<hr>" +
+            esc(quote ? r.scope || r.title : i.description) +
+            "<hr>" +
+            (quote
+              ? "Estimated cost"
+              : "Total " + money(i.total) + " · Paid " + money(i.paid) + "\nBalance due") +
+            '<b class="total">' +
+            money(quote ? r.amount : delta(i)) +
+            '</b></div><div class="action gap">' +
+            btn("print", "Print / Save PDF", "file-down") +
+            btn(quote ? "scope:" + id : "invoice:" + id, "Edit", "", "ghost") +
+            (!quote && delta(i) ? btn("payment:" + id, "Log payment", "", "link") : "") +
+            btn((quote ? "lead:" : "job:") + id, "Back", "", "link") +
+            "</div>",
+        );
+      }
+      function scope(id) {
+        const l = L(id);
+        form(
+          "Prepare estimate",
+          person(C(l.customer)) +
+            area("Scope shown to customer *", "scope", l.scope || l.title, true) +
+            field("Estimate ($) *", "amount", l.amount, "number", true) +
+            "<small>Use “Estimate sent” on the lead after you deliver it.</small>",
+          (o) =>
+            save(
+              [
+                [
+                  "leads",
+                  {
+                    ...l,
+                    amount: +o.amount,
+                    scope: o.scope,
+                    events: [...l.events, event("Estimate prepared", money(o.amount))],
+                  },
+                ],
+              ],
+              "Estimate saved",
+              "document:" + id + ":lead",
+            ),
+          "Preview estimate",
+        );
+      }
+      function review(id) {
+        const j = J(id),
+          c = C(j.customer);
+        form(
+          "Review request",
+          area(
+            "Suggested message",
+            "text",
+            "Hi " +
+              c.name.split(" ")[0] +
+              ", thanks for choosing Lad’s Coastal Construction. Would you share your honest experience with our team on Google?",
+          ) +
+            "<small>Include your verified Google review link when you send this yourself. Mark it below only after sending it.</small>" +
+            contact(c),
+          (o) =>
+            save(
+              [
+                [
+                  "jobs",
+                  {
+                    ...j,
+                    reviewed: day(),
+                    events: [...j.events, event("Review requested", o.text)],
+                  },
+                ],
+              ],
+              "Review request logged",
+              "job:" + id,
+            ),
+          "Log as sent",
+        );
+      }
+      // Palm Coast Connect, date issued, June through November 2026. No resident details.
+      const permits = [
+        [2026110393, 11, 39],
+        [2026100895, 11, 28],
+        [2026100203, 10, 14],
+        [2026090907, 9, 25],
+        [2026090842, 10, 22],
+        [2026080840, 9, 18],
+        [2026080102, 10, 19],
+        [2026071120, 8, 20],
+        [2026070748, 9, 15],
+        [2026051145, 11, 42],
+        [2026050951, 8, 15],
+        [2026050938, 6, 80],
+        [2026050900, 8, 15],
+        [2026090898, 9, 30, 1],
+        [2026080558, 9, 14, 1],
+        [2026080118, 9, 25, 1],
+        [2026080063, 9, 15, 1],
+        [2026061258, 9, 14, 1],
+        [2026060236, 8, 10, 1],
+        [2026051234, 6, 25, 1],
+        [2026050848, 6, 26, 1],
+        [2026050740, 9, 7, 1],
+        [2026050726, 7, 19, 1],
+      ];
+      const source = (link, name) =>
+        '<a class="sourceLink" target="_blank" rel="noopener noreferrer" href="' +
+        link +
+        '">' +
+        name +
+        " ↗</a>";
+      const permitSource = (id, label) =>
+        source("https://www.palmcoast.gov/building/details/" + id, label || String(id));
+      const months = ["Jun", "Jul", "Aug", "Sep", "Oct", "Nov"];
+      function market() {
+        const seawalls = permits.filter((p) => !p[3]),
+          docks = permits.filter((p) => p[3]),
+          groups = { All: permits, Seawalls: seawalls, Docks: docks };
+        const visible = groups[filter],
+          sum = visible.reduce((n, p) => n + 1000 * p[2], 0);
+        return (
+          header(
+            "Market <em>intelligence</em>",
+            "Palm Coast, FL · June – November 2026 · Public records snapshot",
+            btn("permits", "View city records", "file-text", "ghost"),
+          ) +
+          tabs(groups) +
+          '<div class="grid columns"><section class="card panel stack"><div class="split"><h2>Permits issued</h2>' +
+          tag("City data", "blue") +
+          "</div><div><h1>" +
+          money(sum) +
+          "</h1><small>Declared job value across " +
+          visible.length +
+          ' permits</small></div><div class="graph">' +
+          months
+            .map((m, k) => {
+              const rows = visible.filter((p) => p[1] === k + 6),
+                sw = rows.filter((p) => !p[3]).length,
+                dk = rows.length - sw;
+              return (
+                "<div><b>" +
+                rows.length +
+                '</b><div class="bar">' +
+                [sw, dk]
+                  .map((n) => '<span style="height:' + n * 19 + 'px">' + (n || "") + "</span>")
+                  .join("") +
+                "</div><small>" +
+                m +
+                "</small></div>"
+              );
+            })
+            .join("") +
+          '</div><div class="action">' +
+          tag("Seawalls", "blue") +
+          tag("Docks", "yellow") +
+          '</div><p class="small">Issued permits show work already being planned. They do not establish revenue, market share or available jobs. Commercial categories excluded.</p></section>' +
+          '<section class="card panel stack"><h2>Competitor watch</h2><div><b>Elite Marine Construction</b><p class="gap">Three verified seawall permits cover ' +
+          source("https://www.palmcoast.gov/building/details/2026100203", "cap repair") +
+          ", " +
+          permitSource(2026110393, "new construction") +
+          " and " +
+          permitSource(2026051145, "replacement") +
+          '. Combined declared value is $95,000.</p></div><div><b>JCMC Docks &amp; Seawalls</b><p class="gap">Their ' +
+          source(
+            "https://www.jcmcdocksandseawalls.com/palm-coast-docks-seawalls/",
+            "Palm Coast page",
+          ) +
+          " pairs dock work with seawalls. Ask whether owners want both priced during a single visit.</p></div></section></div>" +
+          '<div class="card panel stack"><h2>What to test in Palm Coast</h2><p>Nine seawall permits were issued in September through November, up from four in June through August. Add side-by-side examples of cap repairs and replacement to the existing ' +
+          source("https://ladscoastal.com/service-areas/palm-coast/", "Palm Coast page") +
+          ". Ask for a shoreline photo and city before scheduling the visit.</p><p>Tag each estimate by service. After 30 days, compare visits, estimates and bookings before committing more ad spend. The sample is small and permit dates can lag sales.</p><small>Source · " +
+          source("https://www.palmcoast.gov/Building/search", "Palm Coast Connect") +
+          " · Date issued · SEAWALL and DOCK · Checked December 18, 2026. Manual snapshot.</small></div>"
+        );
+      }
+      function permitList() {
+        const rows = permits.filter((p) => filter === "All" || (filter === "Docks" ? p[3] : !p[3]));
+        modal(
+          "Palm Coast · City records",
+          '<p class="small">Choose a permit to verify the job value in the city’s records.</p><div class="permitgrid gap">' +
+            rows
+              .map(([id, m, v, d]) =>
+                permitSource(
+                  id,
+                  (d ? "Dock" : "Seawall") +
+                    " · " +
+                    money(1000 * v) +
+                    "<small>" +
+                    months[m - 6] +
+                    " 2026 · #" +
+                    id +
+                    "</small>",
+                ),
+              )
+              .join("") +
+            "</div>",
+        );
+      }
+      function extraJob(j) {
+        return (
+          '<div class="box"><b>' +
+          esc(j.permit || "Permit status pending") +
+          '</b><small class="sub">' +
+          esc([j.property || C(j.customer).address, j.crew].filter(Boolean).join(" · ")) +
+          '</small></div><div class="action">' +
+          (j.invoice
+            ? btn(
+                "document:" + j.id,
+                "Invoice · " + money(delta(j.invoice)) + " due",
+                "file-text",
+                "ghost",
+              )
+            : btn("invoice:" + j.id, "Create invoice", "file-text", "ghost")) +
+          (j.reviewed
+            ? tag("Review requested " + fmt(j.reviewed), "green")
+            : j.done
+              ? btn("review:" + j.id, "Review request", "star", "link")
+              : "") +
+          "</div>"
+        );
+      }
+
+      // Dated public research for a walkthrough. Never write prospects to the customer database.
+      const notices = [
+        {
+          id: "ferguson",
+          kind: "Bid checks",
+          title: "Ferguson Court seawall",
+          area: "Palm Coast",
+          work: "Vinyl seawall",
+          flag: "Verify listing",
+          date: "Dec 30, 2026 · Time unconfirmed",
+          cutoff: "2026-12-30",
+          ref: "City of Palm Coast · 2006300",
+          detail:
+            "A six-foot section of wall around a 15-inch pipe. The listing calls for 12-foot vinyl sheet piles and a concrete cap that matches the adjoining wall.",
+          action:
+            "Open the city request first. Confirm the closing time, site access and eligibility before pricing the repair.",
+          question:
+            "Can the crew access both adjacent walls, and who covers pipe protection, permits and restoration?",
+          links: [
+            [
+              "https://app.govspend.com/quoteRequests/6b11a9453187c7551e486dd7",
+              "GovSpend request · May require sign-in",
+            ],
+            [
+              "https://www.highergov.com/sl/contract-opportunity/fl-partial-seawall-replacement-77987664/",
+              "HigherGov listing · Date source",
+            ],
+          ],
+        },
+        {
+          id: "ponce",
+          kind: "Bid checks",
+          title: "Lighthouse Point Park boardwalk",
+          area: "Ponce Inlet",
+          work: "Marine structures",
+          flag: "County notice",
+          date: "Before Feb 2, 2027 · 3:01 PM ET",
+          cutoff: "2027-02-02T15:01:00-05:00",
+          ref: "Volusia County · 27-B-33CW · C2108",
+          detail:
+            "More than 54,000 sq ft of new boardwalk with composite decking, plus removal, a tower, pavilions and a paddlecraft launch. Review the foundation and marine portions separately.",
+          action:
+            "Check the Jan 8 optional meeting and decide whether to bid the whole job or price one portion for a general contractor.",
+          dates:
+            "Jan 8, 2027 at 10 AM ET · Optional pre-bid meeting<br>Jan 19 at 11:59 PM ET · Questions close<br>Feb 2 · Submit electronically before 3:01 PM ET",
+          question:
+            "Do similar-project requirements, bonding and crew capacity fit? Confirm the pile specifications and what may be subcontracted in the latest plans.",
+          links: [
+            [
+              "https://procurement.opengov.com/portal/volusia/projects/330034",
+              "County bid and current documents",
+            ],
+            [
+              "https://procurement.opengov.com/portal/volusia/projects/330034/addenda?addendum-number=1",
+              "Addendum 1 · Dec 11",
+            ],
+          ],
+        },
+        {
+          id: "lab",
+          kind: "Bid checks",
+          title: "Utilities laboratory expansion",
+          area: "Daytona Beach",
+          work: "Commercial renovation",
+          flag: "City notice",
+          date: "Jan 19, 2027 · 2 PM ET",
+          cutoff: "2027-01-19T14:00:00-05:00",
+          ref: "City of Daytona Beach · 2711ITBa",
+          detail:
+            "A new addition links two buildings. The work includes interior renovations and repairs to the building exterior. The city marked its Dec 9 pre-bid meeting as optional.",
+          action:
+            "Review the general contractor’s experience requirements and occupied building constraints. Submit questions through the city portal.",
+          dates:
+            "Jan 12, 2027 at 5 PM ET · Questions close<br>Jan 19 at 2 PM ET · Submission deadline",
+          question:
+            "Can Lad’s document the required experience? Check the five-year provision, licensing, phasing, insurance and security requirements.",
+          links: [
+            ["https://procurement.opengov.com/portal/codb/projects/325628", "City project and Q&A"],
+          ],
+        },
+        {
+          id: "cocoa",
+          kind: "Team up",
+          title: "Minutemen shoreline stabilization",
+          area: "Cocoa Beach",
+          work: "Shoreline",
+          flag: "Required walk passed",
+          date: "Jan 15, 2027 · 2 PM ET",
+          cutoff: "2027-01-15T14:00:00-05:00",
+          ref: "City of Cocoa Beach · CB27-001 · Phase 1",
+          detail:
+            "The mandatory Dec 11 meeting has passed. The listing includes sign-in sheets posted Dec 15. These can help identify potential general contractors.",
+          action:
+            "Check subcontracting rules and the attendance record. If allowed, ask a qualified bidder whether shoreline pricing is still needed.",
+          question:
+            "Has Lad’s documented attendance? If absent, hold direct bidding unless the city confirms eligibility. Verify the package and the prime’s earlier quote deadline.",
+          links: [
+            [
+              "https://www.demandstar.com/app/limited/bids/557088/details",
+              "DemandStar · Meeting documents",
+            ],
+          ],
+        },
+        {
+          id: "westwood",
+          kind: "Team up",
+          title: "Westwood bulkheads & boardwalk",
+          area: "Jacksonville",
+          work: "Bulkheads",
+          flag: "Required walk passed",
+          date: "Jan 5, 2027 · 3 PM ET",
+          cutoff: "2027-01-05T15:00:00-05:00",
+          ref: "Jacksonville Housing Authority · CS-006-26",
+          detail:
+            "The project combines stairs, bulkheads and boardwalk replacements. The original mandatory walks were in September. An extension to the bid date does not establish walk eligibility.",
+          action:
+            "Check amendments for another walk. Otherwise explore a bulkhead subcontract only where permitted.",
+          question:
+            "Who attended the required walk and is still seeking prices? Check the travel cost, access and subcontract deadline first.",
+          links: [
+            [
+              "https://www.housingagencymarketplace.com/open-solicitations/fl/jacksonville-stairs-bulkheads-boardwalk-replacements",
+              "Housing procurement listing",
+            ],
+            ["https://floridapublicnotices.com/notices/11651170", "Public notice"],
+          ],
+        },
+        {
+          id: "front",
+          kind: "Watch",
+          title: "Front Street boat docks",
+          area: "Melbourne",
+          work: "Marine structures",
+          flag: "Conflicting details",
+          date: "Jan 15, 2027 · 3 PM ET",
+          cutoff: "2027-01-15T15:00:00-05:00",
+          ref: "City of Melbourne · 14223",
+          detail:
+            "Three docks, removal, piles and decking. Listings differ on the Dec 11 meeting requirement. Specialty dock work and equipment need confirmation.",
+          action:
+            "Hold until the city confirms the walk rule, precast scope and required past projects.",
+          question:
+            "Would mobilization pay for itself on a pile package? Move on if a required walk was missed and subcontracting is unavailable.",
+          links: [
+            [
+              "https://www.demandstar.com/app/limited/bids/559725/details",
+              "DemandStar · Check bid documents",
+            ],
+          ],
+        },
+        {
+          id: "reach",
+          kind: "Watch",
+          title: "Reach 3 beach restoration",
+          area: "Flagler County",
+          work: "Coastal planning",
+          flag: "Early planning",
+          date: "No bid date",
+          ref: "Flagler County · Oct 28, 2026 update",
+          detail:
+            "The county described a 5.5-mile beach and dune restoration project moving through permitting and funding. This is an early planning signal.",
+          action:
+            "Look for separate access, stairs or structural packages in upcoming agendas. Keep beach fill alone out of the bid list.",
+          question:
+            "Has a funded construction package been advertised? Wait for procurement documents before treating any part as available work.",
+          links: [
+            [
+              "https://www.flaglercounty.gov/News-articles/2026-10-28-Reach-3-Update",
+              "County project update",
+            ],
+            [
+              "https://www.saj.usace.army.mil/Missions/Regulatory/Public-Notices/",
+              "Army Corps notices",
+            ],
+          ],
+        },
+        {
+          id: "neighbor",
+          kind: "Examples",
+          title: "A leaning canal wall",
+          area: "Palm Coast",
+          work: "Homeowner request",
+          flag: "Fictional",
+          date: "Example only",
+          ref: "Illustrative community post",
+          detail:
+            "“The pavers behind our canal wall keep sinking. Does anyone know a local company that can come take a look this week?”",
+          action:
+            "Confirm the request is recent, local and open to business replies. Offer a site visit in the thread if allowed.",
+          question:
+            "Example reply — We work on seawalls in Palm Coast. If you’d like, we can arrange a visit to look at the wall and the area behind it. Would that be helpful?",
+        },
+        {
+          id: "engineer",
+          kind: "Examples",
+          title: "Underpinning quote requested",
+          area: "Ormond Beach",
+          work: "Foundations",
+          flag: "Fictional",
+          date: "Example only",
+          ref: "Illustrative contractor invitation",
+          detail:
+            "A project engineer shares revised structural drawings for a storefront renovation. A general contractor is seeking bids for underpinning and tiebacks.",
+          action:
+            "Confirm the revision, engineer’s design, site access, insurance and quote deadline with the estimator.",
+          question:
+            "Example reply — Is the foundation package still open? Could you share the current structural sheets and let us know when you need pricing?",
+        },
+      ];
+      const sweeps = [
+        {
+          time: "6 AM",
+          name: "Public bids",
+          pick: "ponce",
+          scope:
+            "Start with city and county portals, schools, utilities, housing authorities and port districts. Read the attachments even when the title just says park improvements.",
+          cues: "Small purchase requests|Invitations to bid|Continuing contractor lists|Vendor qualification windows|Required site walks|Bid extensions|Reissued contracts|No bids received|Funded alternates|New structural drawings",
+          result:
+            "Keep the Volusia project. Surface the optional meeting first so the crew can plan a visit. Merge its addendum into the same record.",
+        },
+        {
+          time: "9 AM",
+          name: "Permits & plans",
+          pick: "reach",
+          scope:
+            "Read public notices from the Army Corps, Florida DEP, local permit desks and board agendas. Separate applications from issued permits and awarded contracts.",
+          cues: "Shoreline stabilization applications|Bulkhead variances|Canal drainage repairs|Waterfront site plans|Geotechnical studies|Seawall engineering awards|Dune access replacements|Capital budget approvals|Grant releases|Commercial change of use",
+          result:
+            "Watch Reach 3 for a separate access contract. A permit with a contractor already named goes to Market watch.",
+        },
+        {
+          time: "Noon",
+          name: "Trade partners",
+          pick: "cocoa",
+          scope:
+            "Match bid documents and authorized invitations to the work Lad’s can price. Review general contractors and award histories weekly to identify repeat buyers of specialist work.",
+          cues: "Plan holder lists|Site walk attendance sheets|New prime awards|Subcontract quote requests|Foundation schedules|Tieback details|Underpinning notes|Sheet pile specifications|Marine demolition packages|Bid tabulations",
+          result:
+            "A mandatory walk passed. Check whether qualified bidders can still accept a shoreline quote. Block a direct bid pending proof of eligibility.",
+        },
+        {
+          time: "3 PM",
+          name: "Commercial projects",
+          pick: "lab",
+          scope:
+            "Review public procurement updates, published association minutes, marina announcements, property manager vendor calls and public commercial development agendas.",
+          cues: "HOA reserve spending votes|Common seawall assessments|Structural repair budgets|Marina capital plans|Boat ramp closures|Hotel renovations|Retail build-outs|Tenant expansions|Concrete cap repairs|Requests for a second estimate",
+          result:
+            "Match the Daytona lab to the commercial crew. Confirm the meeting rule against the city listing and flag experience requirements.",
+        },
+        {
+          time: "6 PM",
+          name: "Local requests",
+          pick: "neighbor",
+          scope:
+            "Check authorized community alerts and public search results. Use Reddit or Facebook only where access and reuse are permitted. Review restricted groups manually under their rules.",
+          cues: "Looking for a seawall contractor|Who repairs coquina walls|Sinking pavers by canal|Soil washing out behind wall|Wall leaning toward water|Separated seawall cap|Failed tie rods|Foundation settling|Storefront remodel bids|Contractor backed out",
+          result:
+            "Example only. A local request for an inspection is worth a human reply. A damage photo by itself stays off the lead list.",
+        },
+        {
+          time: "9 PM",
+          name: "Changes & follow-up",
+          pick: "ferguson",
+          scope:
+            "Reconcile the day’s notices against the shortlist and authorized CRM records. Use weather and closure notices to plan coverage. Never infer a specific homeowner needs a sales call.",
+          cues: "New bid addenda|Walk moved earlier|Questions closing soon|Canceled solicitations|Reopened packages|Shoreline erosion alerts|Public access closures|Unanswered estimates|Requested callbacks|Deferred repairs now due",
+          result:
+            "Keep one Ferguson Court record. Put the unconfirmed closing time on tomorrow’s checklist. Suppress expired or duplicate listings.",
+        },
+      ];
+      const shortlisted = new Set();
+      function pastNotice(n, at = Date.now()) {
+        return (
+          !!n.cutoff &&
+          at >= Date.parse(n.cutoff.length === 10 ? n.cutoff + "T23:59:59-05:00" : n.cutoff)
+        );
+      }
+      function workGroups() {
+        const publicRows = notices.filter((n) => n.kind !== "Examples");
+        const active = publicRows.filter((n) => !pastNotice(n));
+        return {
+          All: active,
+          ...Object.fromEntries(
+            ["Bid checks", "Team up", "Watch"].map((k) => [k, active.filter((n) => n.kind === k)]),
+          ),
+          Shortlist: publicRows.filter((n) => shortlisted.has(n.id)),
+          Examples: notices.filter((n) => n.kind === "Examples"),
+          Archive: publicRows.filter((n) => pastNotice(n)),
+        };
+      }
+      function workTag(n) {
+        return pastNotice(n)
+          ? tag("Date passed", "gray")
+          : tag(
+              n.flag,
+              n.kind === "Examples"
+                ? "purple"
+                : n.flag === "Verify listing" || n.kind === "Team up"
+                  ? "yellow"
+                  : n.kind === "Watch"
+                    ? "gray"
+                    : "blue",
+            );
+      }
+      function saveWorkBtn(n) {
+        if (!n.links || (pastNotice(n) && !shortlisted.has(n.id))) return "";
+        return shortlisted.has(n.id)
+          ? btn("pinWork:" + n.id, "Remove", "check", "ghost")
+          : btn("pinWork:" + n.id, "Shortlist", "star", "ghost");
+      }
+      function workTile(n) {
+        return (
+          '<article class="card panel workTile"><div class="split wrap">' +
+          workTag(n) +
+          "<small>" +
+          n.area +
+          "</small></div><div><h2>" +
+          esc(n.title) +
+          "</h2><small>" +
+          n.work +
+          " · " +
+          n.ref +
+          "</small></div><p>" +
+          (pastNotice(n)
+            ? "Listed deadline passed. Check for a reissue or award."
+            : esc(n.action)) +
+          '</p><div class="workFoot"><b>' +
+          n.date +
+          '</b><div class="action">' +
+          btn("work:" + n.id, "View details", "file-text", "ghost") +
+          saveWorkBtn(n) +
+          "</div></div></article>"
+        );
+      }
+      function radar() {
+        const groups = workGroups(),
+          shown = groups[filter] || groups.All;
+        return (
+          header(
+            "Find <em>work</em>",
+            "Research snapshot · Dec 18, 2026 · Scans are simulated.",
+            '<div class="action">' +
+              btn("territory", "Service areas", "map-pin", "ghost") +
+              btn("nav:Email desk", "Email desk", "mail", "ghost") +
+              "</div>",
+          ) +
+          '<section class="watchBand"><div class="split wrap"><div><strong>Six checks a day</strong><p>See how a notice becomes a bid decision.</p></div>' +
+          btn("sweep:0", "Replay 6 scans", "play") +
+          '</div><div class="watchHours">' +
+          sweeps
+            .map((s, i) =>
+              btn(
+                "sweep:" + i,
+                "<b>" + s.time + "</b><span>" + s.name + "</span>",
+                "",
+                "watchHour",
+              ),
+            )
+            .join("") +
+          "</div></section>" +
+          tabs(groups) +
+          '<div class="workNote">' +
+          (filter === "Examples"
+            ? "Fictional scenarios only. No people or posts were collected."
+            : filter === "Shortlist"
+              ? "Your selection lasts until reload. No alerts or bid submissions."
+              : filter === "Archive"
+                ? "Listed deadlines have passed. Check the issuer for any changes."
+                : "Check the issuer’s latest documents before bidding. Shortlists reset on reload.") +
+          '</div><div class="workGrid">' +
+          (shown.map(workTile).join("") ||
+            '<div class="card">' +
+              empty(
+                filter === "Shortlist" ? "No projects shortlisted" : "Nothing in this view",
+                btn("tab:All", "View all projects", "", "link"),
+              ) +
+              "</div>") +
+          "</div>"
+        );
+      }
+      function workInfo(id, step) {
+        const n = notices.find((r) => r.id === id);
+        if (!n) return;
+        modal(
+          n.title,
+          '<div class="stack"><div class="action">' +
+            workTag(n) +
+            "<b>" +
+            n.area +
+            " · " +
+            n.work +
+            "</b></div><small>" +
+            n.ref +
+            "</small><p>" +
+            esc(n.detail) +
+            '</p><div class="box stack"><b>' +
+            n.date +
+            "</b>" +
+            (n.dates ? "<p>" + n.dates + "</p>" : "") +
+            "<p>" +
+            (pastNotice(n)
+              ? "The listed date has passed. Check the latest award or reissue."
+              : esc(n.action)) +
+            "</p></div><p>" +
+            esc(n.question) +
+            "</p>" +
+            (n.links
+              ? n.links.map(([url, label]) => source(url, label)).join("") +
+                "<small>Dec 18, 2026 snapshot · Verify the latest documents, contacts and addenda. No bid or message has been sent.</small>"
+              : "<small>Invented for this demo. No actual request or contact.</small>") +
+            '<div class="action">' +
+            saveWorkBtn(n) +
+            (step !== undefined
+              ? btn("sweep:" + step, "Back to scan", "chevron-left", "link")
+              : btn("close", "Done", "", "link")) +
+            "</div></div>",
+        );
+      }
+      function replay(i) {
+        const s = sweeps[i],
+          n = notices.find((r) => r.id === s.pick);
+        modal(
+          "Scan " + (i + 1) + " of 6 · " + s.time + " ET",
+          '<div class="stack"><div class="watchSteps">' +
+            sweeps.map((x, k) => '<span class="' + (k <= i ? "lit" : "") + '"></span>').join("") +
+            '</div><div class="split wrap"><h2>' +
+            s.name +
+            "</h2>" +
+            tag("Simulation", "yellow") +
+            "</div><p>" +
+            s.scope +
+            '</p><div class="box stack"><b>' +
+            esc(n.title) +
+            "</b><p>" +
+            s.result +
+            "</p>" +
+            btn("work:" + n.id + ":" + i, "View this example", "file-text", "ghost") +
+            "</div>" +
+            (i === 0
+              ? '<details><summary>Why Flagler Beach is on the list</summary><p class="gap">In April 2025, city staff recommended LADS Construction Services for up to $116,975.10 in storm repairs to City Hall and the police department. Of two bids, one was deemed unresponsive. This is a historical recommendation, not a payment record.</p><p class="gap">Watch for similar facility repairs, especially reissued bids. Check required forms and site visits before spending time on an estimate.</p>' +
+                source(
+                  "https://mccmeetings.blob.core.usgovcloudapi.net/flglrbchfl-pubu/MEET-Packet-76c6d7d48dde482aa33f76b524507690.pdf#page=16",
+                  "Flagler Beach packet · Item 7b",
+                ) +
+                "</details>"
+              : "") +
+            "<details><summary>10 things to look for</summary><ul>" +
+            s.cues
+              .split("|")
+              .map((c) => "<li>" + esc(c) + "</li>")
+              .join("") +
+            '</ul></details><small>Every pass would check new alerts and urgent changes, then focus on one area. A person reviews matches before any outreach.</small><div class="split wrap">' +
+            (i
+              ? btn("sweep:" + (i - 1), "Back", "chevron-left", "ghost")
+              : btn("close", "Close", "", "link")) +
+            (i === 5
+              ? btn("nav:Find work", "See opportunities", "check")
+              : btn("sweep:" + (i + 1), "Next scan →")) +
+            "</div></div>",
+        );
+      }
+      function territory() {
+        modal(
+          "Where to look",
+          '<div class="stack">' +
+            tag("Proposed coverage", "blue") +
+            "<h2>Local first</h2><p>Flagler Beach, Palm Coast, Ormond Beach, Daytona Beach and Port Orange. Start with canal walls, tiebacks and commercial renovations. Test nearby Beverly Beach and the Hammock on the same routes.</p><h2>Extend existing routes</h2><p>From St. Johns and Ponte Vedra Beach, check Vilano Beach and St. Augustine. From Port Orange, try Ponce Inlet, New Smyrna Beach and Edgewater for waterfront work.</p><h2>Inland work</h2><p>Deltona, Sanford and Lakeside for commercial or structural requests. Test DeLand, DeBary, Palatka and Green Cove Springs when a crew is nearby.</p><h2>Longer trips</h2><p>Jacksonville, Cocoa Beach and Melbourne only when travel, equipment and crew days leave enough margin. Confirm specialty scope before quoting.</p>" +
+            source("https://www.palmcoast.gov/about", "Palm Coast canal network") +
+            btn("nav:Market watch", "Compare issued permits", "globe", "ghost") +
+            "</div>",
+        );
+      }
+
+      // No mailbox connection, queued sends, or mutations of real records.
+      const agentPlan = [
+        [
+          "Public bids",
+          "Bids to review",
+          "Check Flagler, Volusia, Palm Coast and Daytona issuer alerts and attachments for municipal storm repairs, vinyl walls and commercial renovations. Compare each update to the last version.",
+          "Return the official document, bid ID, walk and questions dates, eligibility issues and an estimator checklist. Contact only through the authorized route.",
+        ],
+        [
+          "Trade partners",
+          "Invitations to quote",
+          "Read public award notices, walk sheets, plan holder lists and general contractors’ vendor pages. Look for civil or marine projects that may need tiebacks, foundations or a seawall crew.",
+          "Find the estimating department’s published instructions. Verify the scope remains open to subcontractors. Aim for a quote invitation or a place on the next bid list.",
+        ],
+        [
+          "Waterfront properties",
+          "Property managers & associations",
+          "Match public association budgets, engineering selections, capital repairs and marina plans with managers serving the Flagler and Volusia coast. Check for an approved vendor process.",
+          "Show the relevant line in the document and a business contact route. A board vote is a reason to watch. A request for prices is a reason to act.",
+        ],
+        [
+          "Early projects",
+          "Builders & design teams",
+          "Match permitting notices, foundation studies, commercial changes of use and city agendas by site. Track design, funding, bid and award as separate stages.",
+          "Identify the next decision and the builder or engineer who can invite pricing. Keep issued permits with a named contractor in Market watch.",
+        ],
+        [
+          "Local requests",
+          "Homeowners asking for help",
+          "Check permitted community alerts for sinking pavers behind a canal wall, washout, leaning seawalls or a recommendation for foundation work. Require a recent request in the service area.",
+          "Show the original thread and a suggested helpful public reply where allowed. Never collect personal addresses from posts for cold email.",
+        ],
+        [
+          "Outreach review",
+          "Qualified introductions",
+          "Group by company and project. Check the published contact route, existing conversations, opt-outs, active solicitations and service area before drafting a short email.",
+          "Prepare the opening note and at most one follow-up after five business days. Hold for approval. Stop on any reply, bounce, complaint, opt-out or expired opportunity.",
+        ],
+        [
+          "Inbox & estimates",
+          "Visits, estimates & repeat jobs",
+          "Sort authorized mail by sender and thread. Separate quote requests, bid changes, site visits, project updates, billing and opt-outs. Match existing customers before proposing a new record.",
+          "Route urgent items to Jeffrey. Ask for missing details, draft a reply and set the next task. Hold pricing, dates, vendor forms, contracts and payments for review.",
+        ],
+      ];
+      const partnerRoutes = [
+        {
+          title: "Southern States Management Group",
+          area: "Flagler & Volusia",
+          kind: "Property managers",
+          route: "Vendor portal",
+          text: "One vendor relationship could bring invitations from multiple communities. Ask which categories cover shared seawalls, concrete caps and structural repairs.",
+          next: "Review registration requirements and any fees with Jeffrey. Use the published vendor portal. Skip the cold email.",
+          url: "https://www.ssmgfl.com/vendors/",
+        },
+        {
+          title: "Integrated Construction",
+          area: "Jacksonville",
+          kind: "General contractor",
+          route: "Qualification form",
+          text: "The company publishes a route onto its bid list. Confirm where it buys foundation, tieback or commercial renovation work before committing to travel.",
+          next: "Prepare its vendor qualification form, contact information and scope for Jeffrey’s review. The published estimating address is precon@inteconst.com.",
+          url: "https://www.integratedfl.com/subcontractors",
+        },
+        {
+          title: "HGR Construction",
+          area: "Central Florida",
+          kind: "General contractor",
+          route: "Qualification form",
+          text: "HGR accepts commercial subcontractor applications. Prioritize projects around Sanford and Deltona if the packages fit crew availability.",
+          next: "Check geographic coverage first. Have Jeffrey review the completed form before using the published route at prequalification@hgrconstruction.com.",
+          url: "https://www.hgrconstruction.com/subcontractors",
+        },
+      ];
+      const sampleMail = [
+        [
+          "Invitation to price tiebacks",
+          "Estimating",
+          "Can you price the tiebacks on our revised structural plans by Thursday?",
+          "Pause prospecting. Confirm the plan revision, exact deadline and site access. Assign to Jeffrey for a bid decision.",
+          "Thanks for including us. Can you confirm the current structural sheet numbers and the time pricing is due on Thursday? We’ll check crew availability before committing.",
+        ],
+        [
+          "Canal wall site visit",
+          "New inquiry",
+          "The pavers behind our wall are dropping in Palm Coast. Could someone come by?",
+          "Check for an existing customer. Flag for a site visit and confirm access before offering a time.",
+          "Thanks for reaching out. Could you share the street or neighborhood and a time that works for a call? If you already have photos, those would help us prepare.",
+        ],
+        [
+          "Revised walk date",
+          "Bid change",
+          "The walkthrough was rescheduled. Please acknowledge the latest addendum.",
+          "Flag the estimator immediately. Verify the date in the official portal and update the same bid. Never acknowledge an addendum automatically.",
+        ],
+        [
+          "Checking back on the estimate",
+          "Follow-up",
+          "The customer asked us to check back this week. There is no newer reply, booking or decline.",
+          "Review the thread and confirm the quote is still valid. Reopen the estimate if they reply.",
+          "You asked me to check back this week about the seawall estimate. Would it help to go over the scope together, or should I put this on hold?",
+        ],
+        [
+          "Change to payment instructions",
+          "Billing hold",
+          "Please replace our banking details before the next invoice.",
+          "Flag for the owner. Verify independently using a known number already on file. Never change payment details using an email instruction.",
+        ],
+        [
+          "Please remove us",
+          "Opt-out",
+          "Please stop sending introductions.",
+          "Suppress further marketing immediately across Lad’s campaigns, cancel pending follow-ups and retain a minimal suppression record. Do not send another pitch.",
+        ],
+      ];
+      let introStage = 0;
+      const introStages = [
+        "Review introduction",
+        "Awaiting reply",
+        "Reply received",
+        "Site visit requested",
+      ];
+      function showIntro() {
+        const scene = [
+          [
+            "First introduction",
+            "Who handles seawall bids in Palm Coast?",
+            "Hi Morgan, I’m Jeffrey with Lad’s Coastal Construction. We work on vinyl and coquina seawalls and tiebacks in the Palm Coast area. Does your team keep a list of contractors for common-area seawall repairs? If so, could you point me to the right application?",
+            "Before sending, verify the business contact and provider policy. Add the approved business signature, valid postal address, commercial disclosure and opt-out instructions.",
+          ],
+          [
+            "Illustrative follow-up",
+            "Five business days without a reply",
+            "Just checking whether you accept vendors for seawall repairs. If there’s an application, I’d appreciate the link. I’ll leave it here either way.",
+            "Only one follow-up is proposed. A reply, opt-out, bounce or complaint cancels it. Silence after that closes the sequence.",
+          ],
+          [
+            "Sample incoming reply",
+            "Follow-up canceled",
+            "We have a common wall in Palm Coast that needs a second estimate. Can you visit next week?",
+            "This is now a confirmed request in the example. Match the company, attach the thread, assign Jeffrey and request access details.",
+          ],
+          [
+            "Draft reply for Jeffrey",
+            "Confirm access before booking",
+            "Thanks, Morgan. Could you send the community name, any engineer’s notes and two possible times for a walkthrough? We’ll check availability and confirm a time with you.",
+            "Keep the visit pending until both sides confirm. Track any estimate and resulting job back to this introduction.",
+          ],
+        ][introStage];
+        modal(
+          "From introduction to site visit",
+          '<div class="stack">' +
+            tag("Fictional example · Nothing sends", "purple") +
+            '<div class="watchSteps" style="grid-template-columns:repeat(4,1fr)">' +
+            introStages
+              .map((s, i) => '<span class="' + (i <= introStage ? "lit" : "") + '"></span>')
+              .join("") +
+            "</div><small>Step " +
+            (introStage + 1) +
+            " of 4 · " +
+            scene[0] +
+            '</small><div class="box stack"><b>' +
+            scene[1] +
+            "</b><p>" +
+            scene[2] +
+            "</p></div><p>" +
+            scene[3] +
+            '</p><div class="split wrap">' +
+            (introStage
+              ? btn("intro:" + (introStage - 1), "Back", "chevron-left", "ghost")
+              : btn("close", "Close", "", "link")) +
+            btn(
+              "intro:" + ((introStage + 1) % 4),
+              ["Preview follow-up", "Simulate a reply", "Review next step", "Restart example"][
+                introStage
+              ],
+            ) +
+            "</div></div>",
+        );
+      }
+      function mailDesk() {
+        const groups = { All: partnerRoutes, "Sample inbox": sampleMail, "Agent plan": agentPlan };
+        const content =
+          filter === "Agent plan"
+            ? agentPlan
+                .map(
+                  ([title, out, method, result], i) =>
+                    '<div class="card panel stack"><div>' +
+                    tag("0" + (i + 1) + " · " + out, "blue") +
+                    "</div><h2>" +
+                    title +
+                    "</h2><p>" +
+                    method +
+                    '</p><div class="box">' +
+                    result +
+                    "</div></div>",
+                )
+                .join("")
+            : filter === "Sample inbox"
+              ? sampleMail
+                  .map(
+                    ([subject, kind, text, action, reply]) =>
+                      '<div class="card panel stack"><div>' +
+                      tag(kind, reply ? "blue" : "yellow") +
+                      "</div><h2>" +
+                      subject +
+                      "</h2><p>“" +
+                      text +
+                      '”</p><div class="box">' +
+                      action +
+                      "</div>" +
+                      (reply
+                        ? '<details><summary>Read draft reply</summary><p class="gap">' +
+                          reply +
+                          "</p></details>"
+                        : "<small>Held for review · No automatic reply</small>") +
+                      "</div>",
+                  )
+                  .join("")
+              : partnerRoutes
+                  .map(
+                    (r) =>
+                      '<div class="card panel stack"><div class="split wrap">' +
+                      tag(r.route, "blue") +
+                      "<small>" +
+                      r.area +
+                      "</small></div><div><h2>" +
+                      r.title +
+                      "</h2><small>" +
+                      r.kind +
+                      "</small></div><p>" +
+                      r.text +
+                      '</p><div class="box" style="overflow-wrap:anywhere">' +
+                      r.next +
+                      "</div>" +
+                      source(r.url, "Check vendor instructions") +
+                      "</div>",
+                  )
+                  .join("");
+        return (
+          header(
+            "Email <em>desk</em>",
+            "Demo only · No connected mailbox or scheduled messages.",
+            btn("nav:Find work", "Find work", "radio", "ghost"),
+          ) +
+          '<section class="watchBand split wrap"><div><strong>From email to site visit</strong><p>Follow a sample conversation with a property manager.</p></div>' +
+          btn("intro:0", "Play example", "play") +
+          "</section>" +
+          tabs(groups, { All: "Partner routes" }) +
+          '<div class="workNote">' +
+          (filter === "Sample inbox"
+            ? "Fictional messages · See what gets a reply and what needs the owner."
+            : filter === "Agent plan"
+              ? "Seven roles share the same six daily checks. Nothing runs in the background."
+              : "Published vendor routes · Dec 18, 2026. No request for an estimate has been verified.") +
+          '</div><div class="workGrid">' +
+          content +
+          "</div>"
+        );
+      }
+
+      const embedded = (() => {
+        try {
+          return window.parent !== window && typeof window.parent.coastalDesk === "function";
+        } catch {
+          return false;
+        }
+      })();
+      let demo;
+      function storeDemo(d) {
+        demo = d;
+      }
+      async function sync(save) {
+        try {
+          return await window.parent.coastalDesk(save);
+        } catch {
+          throw Error(
+            "Check your admin session and connection. Refresh company records before retrying.",
+          );
+        }
+      }
+      async function openWorkspace(m) {
+        try {
+          const next = m === "live" ? (await sync()).db : demo || seed();
+          if (!next?.customers) throw Error("Could not load customers.");
+          mode = m;
+          data = next;
+          nav("Overview");
+        } catch (e) {
+          modal(
+            "Workspace unavailable",
+            "<p>" +
+              esc(e.message) +
+              '</p><div class="gap action">' +
+              btn("use:live", "Retry") +
+              btn("use:demo", "Demo data", "", "ghost") +
+              "</div>",
+          );
+        }
+      }
+      openWorkspace(embedded ? "live" : "demo");
+      setInterval(() => {
+        if (data && view === "Overview" && !md.open && !document.body.classList.contains("navopen"))
+          render();
+      }, 60000);
+    </script>
+  </body>
+</html>
