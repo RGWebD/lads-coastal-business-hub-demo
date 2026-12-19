@@ -1,7 +1,7 @@
 <!doctype html>
 <html lang="en">
   <head>
-    <meta charset="utf-8" />
+    <meta charset="utf-8" /><meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; img-src data:; font-src data:; connect-src 'none'; form-action 'none'; base-uri 'none'">
     <meta name="viewport" content="width=device-width,initial-scale=1" />
     <title>Lad’s Coastal | Business Hub</title>
     <meta
@@ -1617,6 +1617,137 @@
       .workJump:hover {
         border-color: #07829d;
       }
+      .tour {
+        max-width: 790px;
+        margin: 0 auto;
+        padding: 18px 18px 52px;
+      }
+      .tourTop {
+        padding: 6px 0 18px;
+      }
+      .tourTop b {
+        font:
+          700 26px Shoulders,
+          Arial,
+          sans-serif;
+        text-transform: uppercase;
+      }
+      .tourTop b span {
+        color: #08758a;
+      }
+      .tourPaper {
+        overflow: hidden;
+      }
+      .tourIntro {
+        background: linear-gradient(105deg, #09243a, #0b4b60);
+        color: white;
+        padding: clamp(20px, 4vw, 34px);
+      }
+      .tourIntro h1 {
+        color: white;
+        margin: 8px 0 12px;
+      }
+      .tourIntro p {
+        color: #e2f3fa;
+        max-width: 55ch;
+        font-size: 18px;
+      }
+      .tourIntro small {
+        color: #ffda69;
+        letter-spacing: 0.1em;
+        font-weight: 700;
+      }
+      .tourContent {
+        padding: clamp(18px, 4vw, 32px);
+        display: grid;
+        gap: 16px;
+      }
+      .tourContent dl {
+        display: grid;
+        grid-template-columns: 96px 1fr;
+        row-gap: 10px;
+        margin: 20px 0;
+      }
+      .tourContent dd {
+        margin: 0;
+        font-weight: 600;
+      }
+      .tourContent dt {
+        color: #4c6575;
+      }
+      .tourExample p {
+        padding: 15px;
+        background: #eff6f8;
+        border-left: 3px solid #0d8098;
+      }
+      .tourAlerts {
+        display: grid;
+        gap: 15px;
+        grid-template-columns: 1fr 1.25fr;
+      }
+      .tourAlerts article {
+        padding: 20px;
+        background: #f1f6f8;
+        border-radius: 10px;
+      }
+      .tourAlerts article:first-child {
+        background: #e7f6ef;
+      }
+      .tourAlerts b {
+        display: flex;
+        gap: 8px;
+        align-items: center;
+      }
+      .tourAlerts p,
+      .tourContent details p {
+        margin-top: 10px;
+      }
+      .tourContent summary {
+        cursor: pointer;
+        font-weight: 650;
+        color: #00637b;
+        padding: 10px 0;
+      }
+      .tourRow {
+        width: 100%;
+        text-align: left;
+        min-height: 52px;
+        border-bottom: 1px solid var(--border);
+        padding: 10px 0;
+      }
+      .tourRow:hover {
+        background: #f0f8fa;
+      }
+      .tour button {
+        min-height: 44px;
+      }
+      .tourActions .btn {
+        margin-left: auto;
+      }
+      @media (max-width: 570px) {
+        .tour {
+          padding: 10px 12px 28px;
+        }
+        .tourAlerts {
+          grid-template-columns: 1fr;
+        }
+        .tourTop b {
+          font-size: 22px;
+        }
+        .tourRow > svg {
+          display: none;
+        }
+        .tourActions button {
+          padding: 10px;
+          font-size: 14px;
+        }
+        .tourRow strong {
+          font-size: 15px;
+        }
+        .tourRow small {
+          font-size: 13px;
+        }
+      }
       .growthHero {
         position: relative;
         overflow: hidden;
@@ -1659,6 +1790,43 @@
       .growthHero .ghost:hover {
         background: #edf9f9;
         border-color: #a9dfdc;
+      }
+      .briefCheck {
+        display: flex;
+        gap: 12px;
+        align-items: center;
+        min-height: 48px;
+        cursor: pointer;
+        padding: 8px 0;
+        border-bottom: 1px solid var(--border);
+      }
+      .briefCheck input {
+        width: 21px;
+        height: 21px;
+        flex: none;
+        accent-color: #086d63;
+      }
+      .briefBox {
+        margin-bottom: 18px;
+      }
+      .briefBox details summary {
+        cursor: pointer;
+        font-weight: 600;
+        color: #066781;
+        padding-block: 10px;
+      }
+      .briefBox a {
+        overflow-wrap: anywhere;
+      }
+      .briefBox .action > button,
+      .growthHero button {
+        min-height: 44px;
+      }
+      .briefBox h2 {
+        margin: 0;
+      }
+      .briefBox .box {
+        overflow-wrap: anywhere;
       }
       .growthKicker {
         display: inline-flex;
@@ -2186,6 +2354,7 @@
       const navs = {
         Overview: "layout-dashboard",
         Operations: "panel-left",
+        "Owner brief": "clipboard-list",
         Inbox: "inbox",
         Jobs: "briefcase-business",
         Schedule: "calendar-days",
@@ -2243,6 +2412,10 @@
           .join("") +
         "</div>";
       function render() {
+        if (tourIndex >= 0) {
+          $("#root").innerHTML = quickTour(tourIndex);
+          return;
+        }
         const count = calc();
         const item = (s) =>
           btn(
@@ -2253,13 +2426,20 @@
           );
         $("#root").innerHTML =
           '<div class="navcover" data-a="menu"></div><aside class="side"><div class="brand horizontal"><div class="logo"><svg viewBox="0 0 120 72" aria-hidden="true"><path d="M16 36 60 7l44 29" fill="none" stroke="#ffc92e" stroke-width="8" stroke-linejoin="round" stroke-linecap="round"/><path d="M82 17V8h10v16" fill="none" stroke="#ffc92e" stroke-width="6" stroke-linejoin="round"/><g fill="#9fb2bf"><rect x="10" y="42" width="22" height="12" rx="4"/><rect x="34" y="42" width="22" height="12" rx="4"/><rect x="58" y="42" width="22" height="12" rx="4"/><rect x="82" y="42" width="22" height="12" rx="4"/></g><path d="M6 66q13-12 26 0t26 0t26 0t26 0" fill="none" stroke="#1fb4d6" stroke-width="6" stroke-linecap="round"/></svg></div><div><b>Lad’s Coastal</b><span>Business Hub</span></div></div><div class="lab">Workspace</div>' +
-          ["Overview", "Operations", "Inbox", "Jobs", "Schedule", "Customers"].map(item).join("") +
+          [
+            "Overview",
+            ...(growth ? ["Owner brief"] : []),
+            "Find work",
+            "Email desk",
+            "Market watch",
+            "Operations",
+          ]
+            .map(item)
+            .join("") +
           '<div style="height:21px"></div><div class="lab">Business</div>' +
+          ["Inbox", "Jobs", "Schedule", "Customers"].map(item).join("") +
           item("Billing") +
           item("Reports") +
-          item("Find work") +
-          item("Email desk") +
-          item("Market watch") +
           item("Opportunities") +
           '<div class="space"></div>' +
           item("Workspace") +
@@ -2283,6 +2463,7 @@
           '</div><div id="page"></div></main>';
         $("#page").innerHTML = {
           Overview: overview,
+          "Owner brief": ownerBrief,
           Operations: operations,
           Inbox: inbox,
           Jobs: jobs,
@@ -2354,22 +2535,134 @@
           "</button>"
         );
       }
+      let tourIndex = -1;
+      const tourRoles = [
+        ["Public bids", "Find local bid notices and flag required walks and deadlines."],
+        ["Trade partners", "Check which general contractors accept trade quotes."],
+        [
+          "Waterfront properties",
+          "Look for shared seawall repairs in association budgets and requests.",
+        ],
+        ["Early projects", "Track permits and plans until there’s an invitation to price work."],
+        ["Local requests", "Review requests for help where a business reply is allowed."],
+        ["Drafts", "Prepare an introduction for your review. You decide whether it goes out."],
+        ["Inbox", "Flag new estimates, replies, and changed deadlines."],
+      ];
+      function quickTour(i) {
+        const lead = seed().customers[0];
+        const top =
+          '<div class="tour"><div class="split tourTop"><b>Lad’s Coastal <span>Construction</span></b>' +
+          btn("tour:-1", "Exit tour", "x", "link") +
+          '</div><section class="tourPaper card"><div class="tourIntro"><small>DEMO &nbsp; / &nbsp; ' +
+          (i + 1) +
+          " OF 3</small><h1>" +
+          ["A new estimate request", "One request. Two alerts.", "Eight projects to review"][i] +
+          "</h1><p>" +
+          [
+            "Try a fictional website inquiry and see what Jeffrey would receive.",
+            "The text gets your attention. The email has the details you need to call back.",
+            "We researched these by hand. Two had verified bid notices, two may suit a trade partner, and four need another look.",
+          ][i] +
+          '</p></div><div class="tourContent">';
+        const next = btn(
+          "tour:" + (i === 2 ? -1 : i + 1),
+          ["Try sample request", "See the projects", "Open Business Hub"][i],
+          "chevron-right",
+        );
+        const sample =
+          '<div class="tourExample"><div class="split wrap"><h2>Seawall repair</h2>' +
+          tag("Sample form", "blue") +
+          "</div><dl><dt>Name</dt><dd>" +
+          esc(lead.name) +
+          "</dd><dt>Phone</dt><dd>" +
+          esc(lead.phone) +
+          "</dd><dt>Location</dt><dd>Palm Coast</dd><dt>Reply by</dt><dd>Phone</dd></dl><p>“Our seawall is leaning near the dock. Can I send photos?”</p></div>";
+        const alerts =
+          '<div class="tourAlerts"><article><b>' +
+          svg("message-square-text") +
+          " Text to Jeffrey</b><p> Lad’s Coastal: New estimate request #A102. Check your email or private inbox for details.</p></article><article><b>" +
+          svg("mail") +
+          " Email to Jeffrey</b><p><strong>New estimate request · A102</strong></p><p>" +
+          esc(lead.name) +
+          " · Palm Coast<br>Seawall repair · Call " +
+          esc(lead.phone) +
+          "</p><p>“Our seawall is leaning near the dock. Can I send photos?”</p></article></div>";
+        const rows = ["ponce", "lab", "westwood", "cocoa", "ferguson", "front", "reach2", "reach"]
+          .map((id) => {
+            const n = notices.find((n) => n.id === id);
+            const label = pastNotice(n)
+              ? "Date passed"
+              : n.kind === "Bid checks"
+                ? "Bid notice"
+                : n.kind === "Team up"
+                  ? "Team up"
+                  : "Watch";
+            return btn(
+              "work:" + id,
+              '<span class="fill"><strong>' +
+                esc(n.title) +
+                '</strong><small class="sub">' +
+                esc(n.area) +
+                " · " +
+                esc(n.cutoff ? n.date.split(" · ")[0] : "Planning") +
+                "</small></span>" +
+                tag(
+                  label,
+                  label === "Bid notice" ? "green" : label === "Team up" ? "yellow" : "gray",
+                ) +
+                svg("chevron-right"),
+              "",
+              "tourRow",
+            );
+          })
+          .join("");
+        const projects =
+          "<small>Dec 19, 2026 · Select a project for sources and next steps. Confirm eligibility with the issuer.</small><div>" +
+          rows +
+          "</div><details><summary>How would the agents help?</summary><p>Five would look for work. Two would help you manage replies and follow-ups. You decide what to pursue. These roles are proposed.</p>" +
+          tourRoles.map(([role, job]) => "<p><b>" + role + "</b> · " + job + "</p>").join("") +
+          "</details>";
+        return (
+          top +
+          [sample, alerts, projects][i] +
+          '<div class="split wrap tourActions">' +
+          (i ? btn("tour:" + (i - 1), "Back", "chevron-left", "ghost") : "") +
+          next +
+          "</div><small>" +
+          (i === 2
+            ? "Research snapshot · No scheduled searches or outreach."
+            : "Preview only · No email or text is sent.") +
+          "</small></div></section></div>"
+        );
+      }
+      function goTour(index) {
+        tourIndex = growth && [0, 1, 2].includes(index) ? index : -1;
+        nav("Overview");
+      }
       function overview() {
+        if (mode === "live") return operations();
         const counts = calc();
         return (
           '<section class="growthHero"><div><span class="growthKicker">' +
           svg("radio") +
-          'Owner-controlled growth system</span><h1>Find the right work. <em>Protect the business.</em></h1><p>One place to monitor official opportunities, qualify relationships, prepare decisions and keep every external action behind Jeffrey’s approval.</p><div class="action">' +
-          btn("nav:Find work", "Explore verified work", "search", "btn") +
-          btn("nav:Email desk", "See the seven strategies", "files", "ghost") +
-          '</div></div><div class="growthProof"><b>DECEMBER 19 RESEARCH SNAPSHOT</b><span>' +
+          'Owner-controlled growth system</span><h1>Which jobs are <em>worth pricing?</em></h1><p>Compare a Ponce Inlet boardwalk with a Daytona Beach renovation. Check the deadlines, crew needs and bid requirements before committing estimator time.</p><div class="action">' +
+          (growth
+            ? btn("nav:Owner brief", "Open owner brief", "clipboard-list")
+            : btn("nav:Find work:Bid checks", "Explore verified work", "search")) +
+          (growth
+            ? btn("tour:0", "Start guided tour", "play", "ghost")
+            : btn("nav:Email desk:Agent plan", "See the seven strategies", "files", "ghost")) +
+          '</div></div><div class="growthProof"><b>DEC 19, 2026 · RESEARCH SNAPSHOT</b><span>' +
           svg("circle-check") +
-          "2 active solicitations verified on official issuer pages</span><span>" +
+          "2 solicitations open when checked on issuer pages</span><span>" +
           svg("circle-check") +
           "3 official relationship routes ready for owner review</span><span>" +
           svg("circle-check") +
-          "No email, bid, form or customer data connected</span></div></section>" +
-          '<div class="growthGrid">' +
+          "Demo only · Fictional customers · Nothing sends</span></div></section>" +
+          '<div class="action briefBox">' +
+          btn("nav:Opportunities", "Opportunities", "star", "ghost") +
+          btn("nav:Email desk:Agent plan", "See the seven strategies", "files", "ghost") +
+          '</div><div class="growthGrid">' +
           btn(
             "nav:Find work",
             svg("radio") +
@@ -2391,7 +2684,7 @@
           btn(
             "nav:Market watch",
             svg("globe") +
-              '<h2>See demand earlier</h2><p>Turn permits, planning, public awards and market signals into territory intelligence—not fabricated leads.</p><span class="link">View market signals ' +
+              '<h2>See demand earlier</h2><p>Explore $537,000 of declared work across 23 issued Palm Coast permits. Compare seawalls and docks by month.</p><span class="link">View market signals ' +
               svg("chevron-right") +
               "</span>",
             "",
@@ -2401,7 +2694,7 @@
           btn(
             "nav:Operations",
             svg("briefcase-business") +
-              '<span class="fill"><b>Operations workspace</b><small>Inquiries, customers, schedules, jobs, estimates and follow-ups stay together.</small></span><span class="metric"><b>' +
+              '<span class="fill"><b>Operations workspace</b><small class="sub">Fictional inquiries, customers, jobs, estimates and follow-ups.</small></span><span class="metric"><b>' +
               counts[0] +
               " incoming · " +
               counts[2] +
@@ -2701,7 +2994,7 @@
         }
         rec(
           "Find work",
-          "Review local bid notices, potential trade partners and early project signals in the Dec 18 research sample.",
+          "Review local bid notices, potential trade partners and early project signals in the Dec 19 research sample.",
           "Explore projects",
           "nav:Find work",
           "blue",
@@ -2874,7 +3167,11 @@
           (mode === "demo" ? btn("reset", "Reset samples", "", "ghost") : "") +
           '</div></section><section class="card panel stack"><h2>Export your records</h2><p class="small">Includes customers, inquiry notes and job history from this workspace only.</p><div>' +
           btn("export", "Download JSON", "file-down", "ghost") +
-          '</div></section><section class="card panel stack"><h2>How the inbox works</h2><p class="small">Website estimates load on opening company records. Refresh to check for new requests. Add other inquiries manually. Log a reply after contacting someone. A new incoming message moves a lead back to Unanswered. Call, email and text links open your device’s apps. No automatic messages are sent.</p></section></div>'
+          '</div></section><section class="card panel stack"><h2>How the inbox works</h2><p class="small">' +
+          (mode === "demo"
+            ? "Try the sample inbox, log a reply and schedule a visit. Calling, texting and email are simulated. Reload to clear all demo changes."
+            : "Refresh company records to check website estimates. Contact links open your device’s apps. Log replies manually.") +
+          "</p></section></div>"
         );
       }
 
@@ -3291,32 +3588,8 @@
           "</div>"
         );
       }
-      function contact(c) {
-        return (
-          '<div class="action">' +
-          [
-            ["Call", "tel:", c.phone, "phone"],
-            ["Text", "sms:", c.phone, "message-square-text"],
-            ["Email", "mailto:", c.email, "mail"],
-          ]
-            .map(([s, p, v, i]) =>
-              v
-                ? mode === "demo"
-                  ? btn("simulate:" + s, s, i, "ghost")
-                  : '<a class="ghost" href="' +
-                    p +
-                    (p === "mailto:" ? encodeURIComponent(v) : v.replace(/[^0-9+]/g, "")) +
-                    '">' +
-                    svg(i) +
-                    s +
-                    "</a>"
-                : "",
-            )
-            .join("") +
-          "</div>"
-        );
-      }
-      const person = (c) =>
+      function contact(){return '<div class="action">'+["Call","Text","Email"].map(label=>btn("simulate:"+label,label,"","ghost")).join("")+"</div>"}
+ const person = (c) =>
         '<button class="horizontal" data-a="customer:' +
         c.id +
         '">' +
@@ -3689,12 +3962,19 @@
         document.body.classList.remove("navopen");
         render();
         window.scrollTo(0, 0);
-        $(".tabs .sel")?.scrollIntoView({ block: "nearest", inline: "center" });
+        const selected = $(".tabs .sel");
+        if (selected)
+          selected.parentElement.scrollLeft = Math.max(
+            0,
+            selected.offsetLeft - selected.parentElement.offsetLeft - 12,
+          );
       }
       async function act(a) {
         if (!a || saving) return;
         const [op, id, extra] = a.split(":");
         switch (op) {
+          case "tour":
+            return goTour(Number(id));
           case "pickInvoice":
             return modal(
               "Choose a job",
@@ -3726,6 +4006,11 @@
           case "intro":
             introStage = Number(id);
             return showIntro();
+          case "pursuit":
+            return pursuit(id, extra);
+          case "clearDecision":
+            decisions.delete(id);
+            return nav("Owner brief");
           case "work":
             return workInfo(id, extra);
           case "sweep":
@@ -3747,7 +4032,7 @@
           case "print":
             return window.print();
           case "leave":
-            return window.parent.closeCoastalDesk();
+            return nav("Overview");
           case "nav":
             return nav(id, extra);
           case "menu":
@@ -3937,6 +4222,8 @@
               "Only the fictional examples and changes to those examples will be reset.",
               () => {
                 data = seed();
+                decisions.clear();
+                shortlisted.clear();
                 storeDemo(data);
                 nav("Overview");
               },
@@ -3965,7 +4252,12 @@
           return;
         }
         if (e.key === "Escape") document.body.classList.remove("navopen");
-        if (e.key === "/" && !md.open && !e.target.matches("input,textarea,select")) {
+        if (
+          tourIndex < 0 &&
+          e.key === "/" &&
+          !md.open &&
+          !e.target.matches("input,textarea,select")
+        ) {
           e.preventDefault();
           search();
         }
@@ -4151,7 +4443,7 @@
         const title = quote ? "Estimate" : "Invoice " + i.number;
         modal(
           title,
-          '<div class="paper"><h2>Lad’s Coastal Construction</h2>Flagler Beach, FL · (386) 793-4342<hr><h3>' +
+          '<div class="paper"><h2>Lad’s Coastal Construction</h2>Flagler Beach, FL · (386) 555-0100<hr><h3>' +
             (mode === "demo" ? "SAMPLE · " : "") +
             esc(title) +
             "</h3>" +
@@ -4390,7 +4682,7 @@
           work: "Vinyl seawall",
           flag: "Issuer recheck",
           date: "Dec 30, 2026 · Time unconfirmed",
-          checked: "Secondary listings checked Dec 19 · issuer access still required",
+          checked: "Secondary listing only · confirm on the city quote portal",
           cutoff: "2026-12-30",
           ref: "City of Palm Coast · 2006300",
           detail:
@@ -4578,7 +4870,7 @@
             "Has an official solicitation or subcontract package been published? Keep this at WATCH until there is a legitimate purchasing event.",
           links: [
             [
-              "https://www.flaglercounty.gov/departments/engineering/coastal-engineering/coastal-projects",
+              "https://www.flaglercounty.gov/County-Services/Public-Works/Engineering/Coastal-Management/Coastal-Projects",
               "Official county coastal projects page",
             ],
           ],
@@ -4678,7 +4970,470 @@
             "Keep one Ferguson Court record. Put the unconfirmed closing time on tomorrow’s checklist. Suppress expired or duplicate listings.",
         },
       ];
-      const shortlisted = new Set();
+      const growth = (()=>{const exports={};
+"use strict";
+Object.defineProperty(exports, "__esModule", { value: true });
+exports.dailyResearchPasses = void 0;
+exports.createOpportunityId = createOpportunityId;
+exports.evaluateOpportunity = evaluateOpportunity;
+exports.dedupeOpportunities = dedupeOpportunities;
+exports.approvalGate = approvalGate;
+exports.classifyMailboxMessage = classifyMailboxMessage;
+exports.summarizeSourceHealth = summarizeSourceHealth;
+exports.buildDailyBrief = buildDailyBrief;
+exports.reviewPursuit = reviewPursuit;
+exports.matchThread = matchThread;
+exports.dailyResearchPasses = [
+    { time: "06:00", focus: "Government bids and procurement alerts", agents: [1] },
+    { time: "09:00", focus: "Permits, engineering and planning", agents: [4] },
+    { time: "12:00", focus: "Trade partners and subcontracting", agents: [2] },
+    { time: "15:00", focus: "Waterfront and commercial properties", agents: [3] },
+    { time: "18:00", focus: "Permitted community requests", agents: [5] },
+    { time: "21:00", focus: "Changes, deadlines and daily brief", agents: [1, 2, 3, 4, 5] },
+];
+const slug = (value) => value
+    .toLowerCase()
+    .normalize("NFKD")
+    .replace(/[^a-z0-9]+/g, "-")
+    .replace(/^-|-$/g, "");
+function createOpportunityId(record) {
+    return [
+        record.state,
+        record.organization,
+        ...(record.solicitationId?.trim()
+            ? [record.solicitationId]
+            : [record.county, record.city, record.projectName]),
+    ]
+        .map(slug)
+        .filter(Boolean)
+        .join(":");
+}
+function evaluateOpportunity(record, now = new Date()) {
+    const blockers = [];
+    const deadline = record.publishedDeadline ? new Date(record.publishedDeadline) : undefined;
+    if (deadline &&
+        (!Number.isFinite(+deadline) || !/(Z|[+-]\d\d:\d\d)$/.test(record.publishedDeadline)))
+        blockers.push("Confirm deadline and time zone");
+    if (deadline && +deadline <= +now)
+        blockers.push("Published deadline has passed");
+    try {
+        const source = new URL(record.sourceUrl);
+        if (source.protocol !== "https:" || source.username || source.password)
+            blockers.push("Use a public HTTPS source");
+    }
+    catch {
+        blockers.push("Invalid source URL");
+    }
+    if (![record.lastVerifiedDate, record.discoveryDate].every((d) => Number.isFinite(Date.parse(d))) ||
+        Date.parse(record.lastVerifiedDate) < Date.parse(record.discoveryDate) ||
+        Date.parse(record.lastVerifiedDate) > +now)
+        blockers.push("Check evidence dates");
+    if (!Number.isFinite(record.confidence) || record.confidence < 0 || record.confidence > 1)
+        blockers.push("Invalid confidence");
+    if (record.state.toUpperCase() !== "FL" ||
+        record.serviceFit === false ||
+        record.territoryFit === false)
+        blockers.push("Outside confirmed service or territory");
+    if (record.access === "inaccessible")
+        blockers.push("Source unavailable");
+    if (!record.evidenceSummary.trim())
+        blockers.push("Evidence summary is missing");
+    if (record.sourceType === "illustrative")
+        blockers.push("Illustrative scenario is not a real lead");
+    if (blockers.length)
+        return { priority: "REJECT", score: 0, blockers };
+    const stage = record.projectStage.toLowerCase();
+    if (record.sourceType === "secondary" ||
+        !["active solicitation", "request for pricing"].includes(stage) ||
+        !record.serviceFit ||
+        !record.territoryFit ||
+        +now - Date.parse(record.lastVerifiedDate) > 7 * 86400000 ||
+        record.confidence < 0.75 ||
+        (stage === "active solicitation" && !deadline))
+        return {
+            priority: "WATCH",
+            score: Math.round(record.confidence * 35),
+            blockers: ["Recheck issuer, scope, territory and buying stage"],
+        };
+    let score = Math.round(record.confidence * 35) + 45;
+    if (deadline) {
+        const days = (deadline.getTime() - now.getTime()) / 86_400_000;
+        if (days <= 21)
+            score += 20;
+        else if (days <= 60)
+            score += 10;
+    }
+    score = Math.min(100, score);
+    return {
+        score,
+        priority: score >= 80 ? "HOT" : score >= 60 ? "STRONG" : "WATCH",
+        blockers,
+    };
+}
+function dedupeOpportunities(records) {
+    const unique = new Map();
+    for (const record of records) {
+        const id = record.opportunityId || createOpportunityId(record);
+        const existing = unique.get(id);
+        if (!existing) {
+            unique.set(id, {
+                ...record,
+                opportunityId: id,
+                evidenceHistory: [...new Set([...(record.evidenceHistory || []), record.sourceUrl])],
+            });
+            continue;
+        }
+        const rank = { official: 3, original: 2, secondary: 1, illustrative: 0 };
+        const difference = rank[record.sourceType] - rank[existing.sourceType];
+        const latest = difference > 0 ||
+            (difference === 0 &&
+                Date.parse(record.lastVerifiedDate) >= Date.parse(existing.lastVerifiedDate))
+            ? record
+            : existing;
+        const changed = latest === record &&
+            [
+                "publishedDeadline",
+                "projectStage",
+                "serviceCategory",
+                "contactChannel",
+                "evidenceSummary",
+                "eligibilityRequirements",
+            ].some((key) => JSON.stringify(existing[key]) !== JSON.stringify(record[key]));
+        unique.set(id, {
+            ...latest,
+            opportunityId: id,
+            discoveryDate: [existing.discoveryDate, record.discoveryDate].sort()[0],
+            evidenceHistory: [
+                ...new Set([
+                    ...(existing.evidenceHistory || []),
+                    ...(record.evidenceHistory || []),
+                    record.sourceUrl,
+                ]),
+            ],
+            changed: changed || !!existing.changed,
+            status: changed ? "new" : existing.status || latest.status || "new",
+            eligibilityRequirements: [
+                ...new Set([
+                    ...(existing.eligibilityRequirements || []),
+                    ...(record.eligibilityRequirements || []),
+                ]),
+            ],
+        });
+    }
+    return [...unique.values()];
+}
+function approvalGate(input) {
+    const blockers = [];
+    if (!input.humanApproved)
+        blockers.push("Human approval is required");
+    if (!input.contactPermitted)
+        blockers.push("Published contact route is not confirmed");
+    if (input.optedOut)
+        blockers.push("Contact has opted out");
+    if (input.hasExistingConversation)
+        blockers.push("Review the existing conversation first");
+    if (input.opportunityExpired)
+        blockers.push("Opportunity is expired");
+    if (input.stopReason)
+        blockers.push("Stop on " + input.stopReason);
+    if (input.followUp && (input.followUp.sent !== 0 || !(input.followUp.businessDays >= 5)))
+        blockers.push("One follow-up after five business days");
+    return { allowed: blockers.length === 0, blockers };
+}
+function classifyMailboxMessage(subject, body) {
+    const text = `${subject} ${body}`.toLowerCase();
+    if (/unsubscribe|opt[ -]?out|remove (me|us)|stop (sending|contacting)|do not contact|undeliverable|spam complaint/.test(text))
+        return { category: "suppression", urgency: "high", requiresOwnerReview: true };
+    if (/\b(wire|routing number|bank account|banking details|payment instructions|ach)\b/.test(text))
+        return { category: "payment-risk", urgency: "high", requiresOwnerReview: true };
+    if (/addendum|deadline|due date|pre-bid|site walk/.test(text))
+        return { category: "deadline-change", urgency: "high", requiresOwnerReview: true };
+    if (/invitation to (bid|price)|invited to bid|plans and specs/.test(text))
+        return { category: "bid-invitation", urgency: "high", requiresOwnerReview: true };
+    if (/estimate|quote|pricing|site visit/.test(text))
+        return { category: "estimate-request", urgency: "normal", requiresOwnerReview: true };
+    if (/re:|following up|thanks for/.test(text))
+        return { category: "customer-reply", urgency: "normal", requiresOwnerReview: false };
+    return { category: "other", urgency: "normal", requiresOwnerReview: false };
+}
+function summarizeSourceHealth(checks) {
+    return checks.reduce((summary, check) => {
+        summary[check.state] += 1;
+        return summary;
+    }, { healthy: 0, changed: 0, inaccessible: 0 });
+}
+function buildDailyBrief(records, sourceChecks, now = new Date()) {
+    const unique = dedupeOpportunities(records);
+    const evaluated = unique.map((record) => ({ record, ...evaluateOpportunity(record, now) }));
+    const verified = evaluated.filter(({ record, priority }) => record.status !== "closed" && (priority === "HOT" || priority === "STRONG"));
+    return {
+        generatedAt: now.toISOString(),
+        evaluated,
+        verified,
+        newVerified: verified.filter(({ record }) => record.discoveryDate.slice(0, 10) ===
+            now.toLocaleDateString("sv-SE", { timeZone: "America/New_York" })),
+        changed: evaluated.filter(({ record }) => record.changed),
+        hotDeadlines: verified.filter(({ priority, record }) => priority === "HOT" && record.publishedDeadline),
+        duplicatesRemoved: records.length - unique.length,
+        sourceHealth: summarizeSourceHealth(sourceChecks),
+        ownerActions: verified.map(({ record }) => record.recommendedAction),
+    };
+}
+function reviewPursuit(input) {
+    const pending = [
+        !input.current && "Recheck the issuer and closing date",
+        !input.eligible && "Verify experience, license, insurance and bonding",
+        !input.specialty &&
+            (input.route === "prime"
+                ? "Confirm full scope and subcontract rules"
+                : "Confirm an open package and quote cutoff"),
+        !input.capacity && "Check crew dates, access and equipment",
+        !input.margin && "Check travel, mobilization and minimum margin",
+    ].filter(Boolean);
+    return { pending, action: pending.length ? "Hold for checks" : "Ready for owner review" };
+}
+function matchThread(contacts, sender, threads, thread) {
+    const email = sender.trim().toLowerCase();
+    const candidates = contacts.filter((c) => email && c.email.trim().toLowerCase() === email);
+    const prior = threads.filter((t) => thread && t.thread === thread);
+    if (candidates.length !== 1 || prior.some((t) => t.customer !== candidates[0].id))
+        return { customer: null, action: "Review identity" };
+    return {
+        customer: candidates[0].id,
+        action: prior.length ? "Review existing thread" : "Review new inquiry",
+    };
+}
+
+return exports;})();
+      const shortlisted = new Set(),
+        decisions = new Map();
+      const scopeChecks = {
+        ponce: {
+          county: "Volusia",
+          issuer: "Volusia County",
+          bid: "27-B-33CW",
+          city: "Ponce Inlet",
+          next: "Jan 8 · Optional meeting at 10 AM",
+          questions: "Jan 19 · Questions by 11:59 PM",
+          prime:
+            "Check removal, boardwalk, tower, pavilions and launch as one contract. Who covers temporary access and environmental protection?",
+          trade:
+            "Separate the support and foundation quantities from decking. Confirm pile work, equipment access and the prime’s earlier quote deadline before pricing.",
+        },
+        lab: {
+          county: "Volusia",
+          issuer: "City of Daytona Beach",
+          bid: "2711ITBa",
+          city: "Daytona Beach",
+          next: "Jan 12 · Questions by 5 PM",
+          questions: "Dec 9 · Optional meeting passed",
+          prime:
+            "Compare the five-year experience provision with documented commercial work. Verify phasing, shutdown windows and insurance in the city package.",
+          trade:
+            "Isolate concrete, building envelope or interior work from specialty lab systems. Verify drawings and whether an eligible prime still wants prices.",
+        },
+      };
+      function ownerBrief() {
+        const bids = notices.filter((n) => scopeChecks[n.id]);
+        const rows = bids.map((n) => {
+          const deal = scopeChecks[n.id];
+          return {
+            agentName: "Public bids",
+            discoveryDate: "2026-12-18",
+            lastVerifiedDate: "2026-12-19",
+            projectName: n.title,
+            solicitationId: deal.bid,
+            organization: deal.issuer,
+            city: deal.city,
+            county: deal.county,
+            state: "FL",
+            serviceCategory: n.work,
+            projectStage: "Active solicitation",
+            sourceUrl: n.links[0][0],
+            sourceType: "official",
+            evidenceSummary: n.detail,
+            qualificationReason: n.question,
+            recommendedAction: n.action,
+            confidence: 0.95,
+            serviceFit: true,
+            territoryFit: true,
+            publishedDeadline: n.cutoff,
+          };
+        });
+        const checks = bids.map((n) => ({
+          name: n.area,
+          state: "healthy",
+          checkedAt: "2026-12-19",
+        }));
+        checks.push({
+          name: "Palm Coast issuer verification",
+          state: "inaccessible",
+          checkedAt: "2026-12-19",
+        });
+        // Replay the two issuers and a second sighting of the same bid at the research date.
+        const brief = growth.buildDailyBrief(
+          [...rows, { ...rows[0] }],
+          checks,
+          new Date("2026-12-19T17:00:00Z"),
+        );
+        const cards = bids
+          .map((n) => {
+            const d = scopeChecks[n.id],
+              entry = brief.evaluated.find((r) => r.record.solicitationId === d.bid);
+            const expired = pastNotice(n),
+              choice = decisions.get(n.id);
+            return (
+              '<article class="card panel workTile"><div class="split wrap">' +
+              tag(expired ? "Date passed" : entry.priority + " · at review", "blue") +
+              "<small>" +
+              d.bid +
+              "</small></div><h2>" +
+              n.title +
+              "</h2><p>" +
+              n.detail +
+              '</p><div class="box stack"><b>' +
+              d.next +
+              "</b><span>" +
+              d.questions +
+              "</span><strong>" +
+              n.date +
+              "</strong></div><p>" +
+              (expired ? "Check the issuer for an award or reissue." : n.question) +
+              '</p><div class="workFoot"><b>' +
+              (expired
+                ? "Archived"
+                : choice
+                  ? (choice.route === "prime" ? "Prime" : "Trade") + " · " + choice.action
+                  : "Eligibility unconfirmed") +
+              '</b><div class="action">' +
+              (expired ? "" : btn("pursuit:" + n.id, "Check fit", "clipboard-list")) +
+              btn("work:" + n.id, "View evidence", "file-text", "ghost") +
+              (choice ? btn("clearDecision:" + n.id, "Clear decision", "", "link") : "") +
+              "</div></div></article>"
+            );
+          })
+          .join("");
+        return (
+          header(
+            "Owner <em>brief</em>",
+            "Dec 19, 2026 snapshot · All times Eastern · Use fictional assumptions only.",
+            btn("nav:Find work", "All research", "radio", "ghost"),
+          ) +
+          '<section class="card panel stack briefBox"><div class="split wrap"><h2>Where to spend estimating time</h2>' +
+          tag("Demo · Review only", "yellow") +
+          "</div><p>Start with the Jan 8 boardwalk meeting. Check Daytona’s experience requirement before assigning an estimator. A high priority means the notice deserves review. Eligibility and margin still need confirmation.</p><details><summary>" +
+          brief.verified.length +
+          " issuer notices · " +
+          brief.duplicatesRemoved +
+          " simulated duplicate merged · " +
+          brief.sourceHealth.inaccessible +
+          " issuer check pending</summary><p>Replay input includes the same Volusia ID twice. The brief groups by issuer and bid ID. The December check covered both OpenGov listings. Ferguson Court stays on watch until the city confirms the quote and closing time.</p>" +
+          source(
+            "https://www.palmcoast.gov/finance/procurement",
+            "Palm Coast procurement and quotes",
+          ) +
+          "</details></section>" +
+          '<div class="workGrid briefBox">' +
+          cards +
+          "</div>" +
+          '<div class="workGrid briefBox"><section class="card panel stack"><h2>Repeat municipal work</h2><p>Flagler Beach approved up to $34,440 for library repairs by Lads Construction Services. A later city packet recommended up to $116,975.10 for City Hall and police repairs. One of two submissions was unresponsive.</p><p>Watch for storm repairs, small facilities contracts and rebids. Check mandatory forms and walks first. These are historical records.</p>' +
+          source(
+            "https://mccmeetings.blob.core.usgovcloudapi.net/flglrbchfl-pubu/MEET-Packet-7638eaf52a7448ec89195f22c9dbb368.pdf#page=61",
+            "Library · staff report, page 61",
+          ) +
+          source(
+            "https://mccmeetings.blob.core.usgovcloudapi.net/flglrbchfl-pubu/MEET-Packet-76c6d7d48dde482aa33f76b524507690.pdf#page=17",
+            "City Hall and police · page 17",
+          ) +
+          '</section><section class="card panel stack"><h2>Build a repeat source of quotes</h2><p>Southern States lists a $95 annual program covering 141 communities. Check how many have shared seawalls and which trade categories managers actually search.</p><p>For general contractors, review Integrated’s qualification form and HGR’s bid list. Track relevant invitations, estimates and profit after travel.</p><div class="action">' +
+          btn("nav:Email desk", "Review vendor routes", "users-round", "ghost") +
+          btn("intro:0", "Try a draft", "play", "ghost") +
+          "</div></section></div>" +
+          '<section class="card panel stack briefBox"><h2>Where to check next</h2><p>Manual research links. Flagler uses OpenGov. Palm Coast points vendors to both its procurement and quote portals. Use permit applications to spot planning activity, then look for a buying event.</p><div class="action">' +
+          source(
+            "https://www.flaglercounty.gov/Government/Departments/Financial-Services/Office-of-Procurement-and-Contracts-OPC/Vendor-Registration",
+            "Flagler County",
+          ) +
+          source("https://www.palmcoast.gov/finance/procurement", "Palm Coast") +
+          source(
+            "https://floridadep.gov/sec/sec/content/permit-applications-under-review",
+            "Florida DEP applications",
+          ) +
+          source(
+            "https://www.saj.usace.army.mil/Missions/Regulatory/Public-Notices/",
+            "Army Corps notices",
+          ) +
+          "</div></section>"
+        );
+      }
+      function pursuit(id, route) {
+        const n = notices.find((row) => row.id === id),
+          d = scopeChecks[id];
+        if (!growth || !n || !d || pastNotice(n)) return;
+        const prior = decisions.get(id);
+        route = route || prior?.route || "trade";
+        const input = prior?.route === route ? { ...prior } : { route };
+        const items = [
+          ["current", "Latest issuer documents, deadlines and addenda checked"],
+          ["eligible", "Experience, license, insurance and bond requirements met"],
+          [
+            "specialty",
+            route === "prime"
+              ? "Entire scope and subcontract rules confirmed"
+              : "Package available and earlier quote deadline confirmed",
+          ],
+          ["capacity", "Crew, access and equipment available"],
+          ["margin", "Travel and mobilization leave enough margin"],
+        ];
+        modal(
+          n.title,
+          '<div class="stack"><small>Practice only · Changes clear on reload · No bid or message can be submitted.</small><div class="action">' +
+            btn("pursuit:" + id + ":prime", "Prime bid", "", route === "prime" ? "btn" : "ghost") +
+            btn(
+              "pursuit:" + id + ":trade",
+              "Trade package",
+              "",
+              route === "trade" ? "btn" : "ghost",
+            ) +
+            "</div><p>" +
+            d[route] +
+            "</p><div>" +
+            items
+              .map(
+                ([k, label]) =>
+                  '<label class="briefCheck"><input type="checkbox" name="' +
+                  k +
+                  '" ' +
+                  (input[k] ? "checked" : "") +
+                  ">" +
+                  label +
+                  "</label>",
+              )
+              .join("") +
+            '</div><div class="box" id="fitResult" role="status"></div><div class="action">' +
+            btn("nav:Owner brief", "Back to brief", "chevron-left", "ghost") +
+            "<small>Checks save in this tab only</small></div></div>",
+        );
+        const update = () => {
+          const result = growth.reviewPursuit(input);
+          $("#fitResult").textContent =
+            result.action +
+            " · " +
+            (5 - result.pending.length) +
+            " of 5 checked. " +
+            (result.pending[0] || "Jeffrey decides whether to price this. Nothing was submitted.");
+          return result;
+        };
+        update();
+        md.querySelectorAll("input").forEach((box) => {
+          box.onchange = () => {
+            input[box.name] = box.checked;
+            const result = update();
+            decisions.set(id, { ...input, action: result.action });
+            render();
+          };
+        });
+      }
       function pastNotice(n, at = Date.now()) {
         return (
           !!n.cutoff &&
@@ -4687,7 +5442,9 @@
       }
       function workGroups() {
         const publicRows = notices.filter((n) => n.kind !== "Examples");
-        const active = publicRows.filter((n) => !pastNotice(n));
+        const active = publicRows
+          .filter((n) => !pastNotice(n))
+          .sort((a, b) => Number(b.kind === "Bid checks") - Number(a.kind === "Bid checks"));
         return {
           All: active,
           ...Object.fromEntries(
@@ -4935,7 +5692,7 @@
           kind: "Property managers",
           route: "Vendor portal",
           text: "The published vendor program can expose approved vendors to 141 communities across Volusia, Flagler and Brevard. Ask which categories cover shared seawalls, concrete caps and structural repairs.",
-          next: "Review registration requirements and any fees with Jeffrey. Use the published vendor portal. Skip the cold email.",
+          next: "SSMG lists $95 per year for VIVE membership and up to 11 searchable trades. Verify coverage and insurance first. Track invitations and gross profit before renewal.",
           url: "https://www.ssmgfl.com/vendors/",
         },
         {
@@ -4953,7 +5710,7 @@
           kind: "General contractor",
           route: "Current bid opportunities",
           text: "HGR publishes a current bid-opportunities route for subcontractors. Prioritize only packages that fit verified scopes, travel economics and crew availability.",
-          next: "Review the current opportunity list and geographic coverage. Use only the contact route published for a matching project, after Jeffrey approves it.",
+          next: "Match an open package to travel and crew capacity. HGR lists estimating@hgrconstruction.com for bid questions. Confirm project instructions before considering a draft.",
           url: "https://www.hgrconstruction.com/bids",
         },
       ];
@@ -5050,6 +5807,21 @@
             scene[2] +
             "</p></div><p>" +
             scene[3] +
+            (growth
+              ? '</p><p class="box">Review hold · ' +
+                esc(
+                  growth
+                    .approvalGate({
+                      humanApproved: false,
+                      contactPermitted: true,
+                      optedOut: false,
+                      hasExistingConversation: false,
+                      opportunityExpired: false,
+                      ...(introStage >= 2 ? { stopReason: "reply" } : {}),
+                    })
+                    .blockers.join(" · "),
+                )
+              : "") +
             '</p><div class="split wrap">' +
             (introStage
               ? btn("intro:" + (introStage - 1), "Back", "chevron-left", "ghost")
@@ -5062,6 +5834,18 @@
             ) +
             "</div></div>",
         );
+      }
+      function sampleMatch() {
+        if (!growth || mode !== "demo") return "";
+        const match = growth.matchThread(
+          data.customers,
+          "olivia@example.com",
+          [{ thread: "sample-wall", customer: "c0" }],
+          "sample-wall",
+        );
+        return match.customer && L("l0")?.customer === match.customer
+          ? btn("lead:l0", "Review Olivia’s existing inquiry", "inbox", "ghost")
+          : "<small>Review identity before attaching the thread.</small>";
       }
       function mailDesk() {
         const groups = { All: partnerRoutes, "Sample inbox": sampleMail, "Agent plan": agentPlan };
@@ -5084,16 +5868,27 @@
             : filter === "Sample inbox"
               ? sampleMail
                   .map(
-                    ([subject, kind, text, action, reply]) =>
+                    ([subject, kind, text, action, reply], index) =>
                       '<div class="card panel stack"><div>' +
                       tag(kind, reply ? "blue" : "yellow") +
                       "</div><h2>" +
                       subject +
                       "</h2><p>“" +
                       text +
-                      '”</p><div class="box">' +
+                      "”</p>" +
+                      (growth
+                        ? "<small>Demo triage · " +
+                          esc(
+                            growth
+                              .classifyMailboxMessage(subject, text)
+                              .category.replaceAll("-", " "),
+                          ) +
+                          "</small>"
+                        : "") +
+                      '<div class="box">' +
                       action +
                       "</div>" +
+                      (index === 1 ? sampleMatch() : "") +
                       (reply
                         ? '<details><summary>Read draft reply</summary><p class="gap">' +
                           reply +
@@ -5144,46 +5939,7 @@
         );
       }
 
-      const embedded = (() => {
-        try {
-          return window.parent !== window && typeof window.parent.coastalDesk === "function";
-        } catch {
-          return false;
-        }
-      })();
-      let demo;
-      function storeDemo(d) {
-        demo = d;
-      }
-      async function sync(save) {
-        try {
-          return await window.parent.coastalDesk(save);
-        } catch {
-          throw Error(
-            "Check your admin session and connection. Refresh company records before retrying.",
-          );
-        }
-      }
-      async function openWorkspace(m) {
-        try {
-          const next = m === "live" ? (await sync()).db : demo || seed();
-          if (!next?.customers) throw Error("Could not load customers.");
-          mode = m;
-          data = next;
-          nav("Overview");
-        } catch (e) {
-          modal(
-            "Workspace unavailable",
-            "<p>" +
-              esc(e.message) +
-              '</p><div class="gap action">' +
-              btn("use:live", "Retry") +
-              btn("use:demo", "Demo data", "", "ghost") +
-              "</div>",
-          );
-        }
-      }
-      openWorkspace(embedded ? "live" : "demo");
+      const embedded = false; function storeDemo() {} function sync(){throw Error("Offline demo only")} data=seed(); mode="demo"; if(location.hash==="#tour") goTour(0); else nav("Overview"); window.addEventListener("hashchange",()=>goTour(location.hash==="#tour"?0:-1));
       setInterval(() => {
         if (data && view === "Overview" && !md.open && !document.body.classList.contains("navopen"))
           render();

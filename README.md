@@ -1,10 +1,10 @@
 # Lad’s Coastal Business Hub Demo
 
-Standalone public demo generated from `src/hub/hub.html` with fictional CRM records and dated public construction research only.
+[Start the guided tour](https://rgwebd.github.io/lads-coastal-business-hub-demo/#tour) to preview a fictional estimate request, two simulated alerts and eight dated public project records.
 
 - No login required.
 - Simulated agents and research passes only.
 - No live mailbox, sender, scheduler, CRM, database, or production customer data.
 - Every public opportunity must be rechecked with the issuer before action.
 
-Build with `npm run build:demo`. The build embeds local fonts and refuses known placeholders so GitHub Pages can serve one self-contained file.
+This repository serves one self-contained HTML file. Refresh to clear sample changes. Never enter private information.
